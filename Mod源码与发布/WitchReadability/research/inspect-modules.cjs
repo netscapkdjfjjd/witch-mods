@@ -1,0 +1,4 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json'); const ks=Object.keys(j);
+function brief(v){if(v==null)return v;if(typeof v==='string')return v.slice(0,160).replace(/\n/g,'\\n')+'...('+v.length+')';if(Array.isArray(v))return 'array('+v.length+') '+JSON.stringify(v.slice(0,2)).slice(0,220);if(typeof v==='object')return 'obj{'+Object.keys(v).slice(0,16).join(',')+'}';return v;}
+for(const k of ['asset/json/custom/customModuleList.json','asset/json/custom/customModuleSetting.json','asset/json/custom/customModule/1/cm1.json','asset/json/custom/customModuleSetting/'+ks.find(k=>k.includes('customModuleSetting/')).split('/').pop(),'asset/json/ui/data/ui1.json','asset/json/server/ui/sui1.json']){console.log('\nKEY',k); if(typeof j[k]==='object')for(const [a,b] of Object.entries(j[k]).slice(0,20)) console.log(' ',a,'=',brief(b));}
+console.log('cm example keys',ks.filter(k=>k.includes('/customModule/')).slice(0,15));

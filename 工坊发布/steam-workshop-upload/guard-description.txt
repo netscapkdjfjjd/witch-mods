@@ -1,0 +1,62 @@
+[h1]WitchLoaderGuard v3 — 通用 Mod 加载修复补丁[/h1]
+[b]修复 AllAssets 之后的 Mod 不加载：CardInherit / Surrender / StartingLoadout 等不再“神秘失踪”。[/b]
+
+[h2]这是怎么回事[/h2]
+《魔女黏糊笔记》1.14 的内置 mod loader 在直接 `eval(script)` 执行 mod 时，会把 loader 自己的执行循环游标 `i` 暴露给 mod 的顶层作用域。AllAssets 顶层的 `for (var i in fileLS) { ... }` 会把 `i` 覆盖成字符串/NaN，导致外层循环 `i++` 后越界；排在 AllAssets 后面的 mod 就全部被静默跳过。
+
+[h2]v3 修了什么[/h2]
+[list]
+[*]只把 loader 执行循环的游标从 `i` 改名为唯一的 `__witchLoaderIndex_9f3c__`，并同步改名该循环内 5 处 `[i]`（含 catch 告警）。
+[*]前面的解析循环、workshop 扫描循环、直接 `eval(script)` 与共享作用域保持原样。
+[*]mod 顶层 `var` / `function` 仍像原版一样共享：CardInherit 依赖的 `Apply`、`stack`、`print_cnt`、`JSON_print_0` 等跨 mod 全局导出不会丢失；严格模式语义不变。
+[*]只替换 6 处 ASCII token（+192 字节），其余字节逐字节保持；安装前自动备份原始 `script.js`。
+[/list]
+
+[h2]适用版本[/h2]
+[list]
+[*]仅识别游戏 1.14 的已知编码布局：原始根 `script.js` 9,000,668 字节，SHA-256 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285；修补后 9,000,860 字节，SHA-256 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0。
+[*]游戏更新或布局未知时，检查/安装/卸载会返回 2 并拒绝写入，不会猜测或破坏文件。
+[/list]
+
+[h2]安装（先退出游戏）[/h2]
+[list]
+[*][b]这不是普通 Mod[/b]：订阅只用于下载补丁，游戏不会自动执行它。必须手动运行一次安装器。
+[*]在 Steam 库右键《魔女黏糊笔记》→ 管理 → 浏览本地文件；回到 `steamapps`，进入 `workshop\content\3265880\<本条目ID>\`。
+[*]可先双击 `check.cmd` 只读检查；确认游戏已退出后，双击 [b]`install.cmd`[/b]。
+[*]脚本会自动定位游戏目录（`WITCH_GAME_DIR` → 相对工坊路径 → Steam 注册表 → 常见路径）；找不到时可用 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -GameDir "…\魔女黏糊笔记"`。
+[*]安装器会把原始 `script.js` 逐字节备份到 `%USERPROFILE%\WitchLoaderGuard\backups\` 并写入回执；原子替换后再次核对 SHA-256 与 loader 状态。完成后重启游戏。
+[*]卸载：退出游戏后双击 `uninstall.cmd`；优先按备份逐字节还原，备份缺失或文件变化时只精确反向替换 6 处 v3 标记。
+[/list]
+
+[h2]安装后，订阅的 Mod 会自动加载吗？[/h2]
+只要工坊 mod 按本游戏规范包含 `script.js` + `ScriptNameFlag_<名字>` 且已订阅下载，内置 loader 启动时会自动把 `<名字>:on` 追加到 `mod.txt` 并执行，不需要你手动改 mod 文件。注意以下边界：
+[list]
+[*]如果 `mod.txt` 里已有 `<名字>:off`，loader 不会覆盖它；需改成 `:on` 或删除该行。
+[*]`mod.txt` 不要留空行（内置解析循环可能跳项）。
+[*]模组加载顺序仍由 `mod.txt` 决定；依赖前一个 mod 全局导出的组件请保持顺序。同时使用 WitchQoL 与 WitchFlow 时，请把 WitchQoL 排在 WitchFlow 前面。
+[*]如果游戏更新覆盖了根 `script.js`，本补丁可能被覆盖；重新运行 `check.cmd` / `install.cmd` 确认即可。
+[*]本补丁只修 loader 游标被 mod 顶层 `var i` 覆盖的问题，不修其他 mod 自身错误或其他命名冲突。
+[/list]
+
+[h2]验证与限制[/h2]
+[list]
+[*]隔离回归 5/5 通过：原始/修补布局识别、安装/幂等/备份还原/失败回滚/未知布局拒绝、真实 AllAssets 污染场景、通用 `for(var i ...)` 与严格模式语义。
+[*]实机验证（本机 1.14，2026-12-28）：安装 v3 后标题与战斗画面正常，mod.txt 中 7 个 mod 全部执行（WitchFlow、WitchQoL、WitchClickLab、AllAssets、CardInherit、Surrender、StartingLoadout），`JSON_print_0 / Apply / stack / print_cnt` 保留。
+[*]会修改游戏根目录 `script.js`；游戏运行中安装器默认拒绝写入。非官方修复，与游戏作者无关；操作前请保留备份。
+[/list]
+
+[h2]English[/h2]
+[b]WitchLoaderGuard v3 — Universal Mod-Loader Fix[/b]
+Fixes a conflict in the built-in mod loader of 魔女黏糊笔记 v1.14: AllAssets' top-level `for (var i in fileLS)` overwrites the loader's own loop cursor `i`, so mods listed after AllAssets (CardInherit, Surrender, StartingLoadout, ...) are silently skipped. v3 only renames the execution-loop cursor to a unique `__witchLoaderIndex_9f3c__` and 5 `[i]` references inside that loop, preserving direct eval, shared scope and cross-mod globals (Apply / stack / print_cnt / JSON_print_0).
+[b]Important:[/b] this is NOT a regular auto-loaded mod. Subscribe to download, exit the game, open the Workshop content folder `steamapps\workshop\content\3265880\<itemID>\` and run `install.cmd` once. It auto-detects the game directory and backs up the original `script.js` to `%USERPROFILE%\WitchLoaderGuard\backups\`. Restart the game afterwards. Uninstall with `uninstall.cmd`; inspect with `check.cmd`. Works only with the known game 1.14 layout; unknown layouts are refused. Once installed, subscribed and correctly packaged Workshop mods (with `script.js` + `ScriptNameFlag_<Name>`) are auto-appended to mod.txt and loaded next launch. If mod.txt has `<Name>:off`, change it to `:on` or remove it; avoid blank lines in mod.txt. Game updates may overwrite the patched root script. Unofficial fix; not affiliated with the game's author. Back up your files first.
+
+[h2]日本語[/h2]
+[b]WitchLoaderGuard v3 — Mod ローダー修正パッチ[/b]
+ゲーム v1.14 の内蔵 mod ローダーで、AllAssets の `for (var i in fileLS)` がローダー自身のループ変数 `i` を上書きし、AllAssets より後に並ぶ Mod（CardInherit / Surrender / StartingLoadout など）が読み込まれない問題を修正します。v3 は実行ループのカーソルだけを一意な名前に変更し、直接 eval・共有スコープ・Mod 間のグローバル共有を維持します。これは通常の Mod ではなく、手動で一度 `install.cmd` を実行する必要があります（ゲーム終了後、Workshop コンテンツフォルダ内から実行。元の script.js は `%USERPROFILE%\\WitchLoaderGuard\\backups` にバックアップ）。ゲーム v1.14 の既知レイアウト専用で、未知のレイアウトには書き込みません。ゲーム更新でルート script.js が上書きされた場合は再実行してください。非公式パッチです。
+
+[h2]繁體中文[/h2]
+[b]WitchLoaderGuard v3 — 通用 Mod 載入修復補丁[/b]
+修復《魔女黏糊筆記》1.14 內建 loader 的變數衝突：AllAssets 頂層 `for (var i in fileLS)` 會覆蓋 loader 的迴圈游標 `i`，導致排在後面的 CardInherit / Surrender / StartingLoadout 等 Mod 被跳過。v3 只把執行迴圈的游標改成唯一名稱，保留直接 eval、共享作用域與跨 Mod 全域匯出。這不是普通 Mod：訂閱僅下載，需先退出遊戲，到創意工坊內容資料夾 `steamapps\\workshop\\content\\3265880\\<條目ID>\\` 執行一次 `install.cmd`；原始 script.js 會備份到 `%USERPROFILE%\\WitchLoaderGuard\\backups`，重啟遊戲後生效。僅支援遊戲 1.14 已知佈局，未知版本會拒絕寫入；遊戲更新覆蓋根 script.js 後需重新執行。非官方修復。
+
+[h2]版本[/h2]
+v3 — 2026-12-28 · 非官方作品，與遊戲作者無關。

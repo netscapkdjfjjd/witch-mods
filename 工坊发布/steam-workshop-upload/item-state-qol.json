@@ -1,0 +1,15 @@
+{
+  "publishedFileId": 3864989505,
+  "createdAt": "2026-12-28T17:39:45+0800",
+  "title": "WitchQoL — 时光手札：原生存档自动留存 · 真实缩略图 · 一键读档",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\qol-content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_qol\\01_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_qol\\02_features.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_qol\\03_restore.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_qol\\04_usage.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T17:40:04+0800",
+  "changeNote": "首次发布：WitchQoL 时光手札 v0.3.0 —— 原生存档自动留存、真实画面缩略图、命名留存与自定义上限 1-100、删除快照、实验性一键读档、保存后校验缓存"
+}

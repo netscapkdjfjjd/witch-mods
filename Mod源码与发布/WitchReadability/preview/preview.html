@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WitchReadability · 整卡悬停放大 · 离线预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#09070d;overflow:hidden;font-family:"Microsoft YaHei",sans-serif}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1616px;height:939px}
+#layaCanvas{display:block;width:100%;height:100%}
+.hot{position:absolute;cursor:default;border-radius:10px;transition:box-shadow .1s}
+.hot:hover,.hot.hot{box-shadow:0 0 0 2px rgba(255,196,128,.85),0 0 22px rgba(255,160,120,.4)}
+.offline{position:fixed;right:12px;bottom:10px;z-index:5;color:#d8cfe2;font-size:12px;line-height:1.6;background:rgba(16,10,22,.66);padding:6px 10px;border-radius:8px;border-right:2px solid #ff6b9e;pointer-events:none;max-width:430px;text-align:right}
+.offline b{color:#ffa6c7;font-weight:600}
+</style></head><body>
+<div id="stage">
+  <canvas id="layaCanvas" width="1616" height="939"></canvas>
+  <div class="hot" id="mock-hand1"></div>
+  <div class="hot" id="mock-hand2"></div>
+  <div class="hot" id="mock-hand3"></div>
+  <div class="hot" id="mock-active1"></div>
+  <div class="hot" id="mock-active2"></div>
+  <div class="hot" id="mock-enemy"></div>
+</div>
+<div class="offline"><b>离线交互预览</b>　底图为真实游戏战斗截图；悬停底部手牌、右侧主动牌或右上敌方卡牌，整张卡牌在屏幕左侧放大，移开还原。主动2 在此帧位于屏幕外。<br>这是离线演示，不是实机加载结果。</div>
+<script>window.WitchReadabilityNoAuto = true;</script>
+<script src="../src/witch-readability.js"></script>
+<script src="preview.js"></script>
+</body></html>

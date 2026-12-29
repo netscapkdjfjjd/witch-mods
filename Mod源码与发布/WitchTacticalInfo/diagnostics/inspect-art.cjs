@@ -1,0 +1,4 @@
+const fs=require('fs'),path=require('path');const base='D:/steam/steamapps/common/魔女黏糊笔记/asset/image/UI';const out='D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchTacticalInfo/diagnostics/art-inspect';fs.mkdirSync(out,{recursive:true});
+function png(b){return b.length>8&&b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71;}
+function dec(raw){let b=Buffer.from(raw);if(png(b))return {b,how:'plain'};if(b.length<32)return null;let t=b[1];b[1]=b[2];b[2]=t;if(!png(b))return null;let cut=Math.floor((b.length-1)*.5);return {b:Buffer.concat([b.slice(0,cut),b.slice(cut+1)]),how:'swapped'};}
+for(const name of ['白对话框.png','选项框1.png','选项框2.png','文本框.png','状态说明框.png','金色选项框1.png','粉边框框3.png','白框关.png']){const raw=fs.readFileSync(path.join(base,name));const r=dec(raw);if(!r){console.log(name,'FAIL');continue;}fs.writeFileSync(path.join(out,name),r.b);console.log(name,r.how,r.b.readUInt32BE(16)+'x'+r.b.readUInt32BE(20));}

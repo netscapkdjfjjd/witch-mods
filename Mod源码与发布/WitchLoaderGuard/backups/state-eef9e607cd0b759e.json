@@ -1,0 +1,13 @@
+{
+    "schema":  1,
+    "patchId":  "witch-loader-guard-v3",
+    "gameDir":  "D:\\steam\\steamapps\\common\\魔女黏糊笔记",
+    "scriptPath":  "D:\\steam\\steamapps\\common\\魔女黏糊笔记\\script.js",
+    "installedAtUtc":  "2026-12-28T02:18:25.5033651Z",
+    "originalSha256":  "9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285",
+    "patchedSha256":  "5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0",
+    "originalLength":  9000668,
+    "patchedLength":  9000860,
+    "backupFile":  "script.20261228-021825311.9032ebdbe8ec.bak",
+    "restoredAtUtc":  null
+}

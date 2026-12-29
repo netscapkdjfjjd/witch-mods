@@ -1,0 +1,24 @@
+{
+  "publishedFileId": 3864857466,
+  "createdAt": "2026-12-28T11:05:01+0800",
+  "title": "WitchFlow — 战斗加速与异步保存（性能优化）",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_flow\\01_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_flow\\02_battle_speed.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_flow\\03_save_pipeline.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_flow\\04_usage.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T17:01:53+0800",
+  "changeNote": "v0.3.0-exp.5：场景切换后新增稳定等待 saveSceneSettleMs（默认 2500 ms），让宝箱房/房间进入的写盘避开转场动画；包含 exp.4 的 1200/4000/5000 合并窗口、存档 JSON 紧凑输出、life 存档 fs.renameSync 快路径与退出安全；预览图同步更新",
+  "previewCleanup": {
+    "replacedOldPreviews": 4,
+    "kept": [
+      "01_hero.jpg",
+      "02_battle_speed.jpg",
+      "03_save_pipeline.jpg",
+      "04_usage.jpg"
+    ]
+  }
+}

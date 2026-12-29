@@ -1,0 +1,6 @@
+=== loader v4 start 2026-12-28T07:05:49.238Z ===
+modList=["﻿WitchReadability","WitchQoL","WitchFlow","WitchClickLab","AllAssets","CardInherit","Surrender","StartingLoadout","WitchBalance",""] codeLS=["AllAssets","CardInherit","Surrender","StartingLoadout","WitchFlow"]
+vm=yes
+mod-start WitchQoL
+iso-copy-done WitchQoL keys=2598
+iso-context-created WitchQoL

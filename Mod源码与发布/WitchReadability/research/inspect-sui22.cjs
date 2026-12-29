@@ -1,0 +1,5 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json');
+const ct=j['asset/json/custom/customCommandType.json']; console.log('ct keys',Object.keys(ct)); console.log(JSON.stringify(ct).slice(0,500));
+for(const k of Object.keys(j).filter(k=>k.includes('custom/')&&k.split('/').length===4)){console.log(k,JSON.stringify(j[k]).slice(0,160));}
+const s=j['asset/json/server/ui/sui22.json']; console.log('sui22 keys',Object.keys(s).length,Object.keys(s).slice(0,45));
+for(const id of ['157694251727_0.18877619093851283','157694251727_0.8654473375380078','157694251727_0.9918606356745057']){const q=s[id];if(!q){console.log('no',id);continue;}console.log('ID',id,'keys',Object.keys(q),'conditions',JSON.stringify(q.condition).slice(0,300));for(const [i,arr] of (q.commands||[]).entries()){if(arr&&arr.length)console.log(' cmdGroup',i,'n',arr.length,JSON.stringify(arr).slice(0,360));}}

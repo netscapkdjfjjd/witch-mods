@@ -1,0 +1,12 @@
+{
+  "name": "witch-effects-probe-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Passive diagnostic observer for GameBattleAction.showDamage; suppression prototype withdrawn from dist.",
+  "main": "src/witch-effects-probe.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tests/run-tests.js",
+    "test:historical": "node research/suppression-prototype/model-tests.js"
+  }
+}

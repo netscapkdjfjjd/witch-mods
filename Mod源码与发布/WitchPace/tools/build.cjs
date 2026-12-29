@@ -1,0 +1,51 @@
+'use strict';
+// Assemble the standalone WitchPace mod from auditable UMD modules.
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+function readSource(name) { return fs.readFileSync(path.join(root, 'src', name), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'); }
+const compat = readSource('compat.js'), nativeUi = readSource('native-ui.js'), pace = readSource('pace.js'), main = readSource('main.js');
+const version = /var VERSION = '([^']+)';/.exec(pace)[1];
+if (/var VERSION = '([^']+)';/.exec(main)[1] !== version) throw new Error('module version mismatch');
+const fingerprint = crypto.createHash('sha256').update(compat).update(nativeUi).update(pace).update(main).digest('hex').slice(0, 16);
+const lines = [];
+lines.push('/*! WitchPace v' + version + ' | bundled from src/compat.js + src/native-ui.js + src/pace.js + src/main.js | sources ' + fingerprint + ' */');
+lines.push('(function (rootWindow) {');
+lines.push("  'use strict';");
+lines.push("  var nodeRequire = typeof require === 'function' ? require : null;");
+lines.push('  if (!nodeRequire) throw new Error("WitchPace must run in the game Node/Node-WebKit context");');
+lines.push('  // Each embedded UMD gets private CommonJS locals. Never replace the loader outer module.exports.');
+function embed(name, text) {
+  lines.push('  function load' + name + '(module, exports, require) {');
+  lines.push(text.replace(/\s+$/, ''));
+  lines.push('    return module.exports;');
+  lines.push('  }');
+}
+embed('Compat', compat); embed('NativeUI', nativeUi); embed('Pace', pace); embed('Main', main);
+lines.push('  try {');
+lines.push('    var __compat = loadCompat({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __nativeUi = loadNativeUI({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __pace = loadPace({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __main = loadMain({ exports: {} }, {}, nodeRequire);');
+lines.push('    __main.createRuntime({ root: rootWindow, nodeRequire: nodeRequire, modules: { Compat: __compat, NativeUI: __nativeUi, Pace: __pace } });');
+lines.push('  } catch (error) {');
+lines.push('    // A boot fault must be recorded without throwing into the host game. No partial patches are kept.');
+lines.push('    try {');
+lines.push("      var bootFs = nodeRequire('fs'), bootPath = nodeRequire('path');");
+lines.push("      var errDir = bootPath.join(process.cwd(), 'witchpace');");
+lines.push('      bootFs.mkdirSync(errDir, { recursive: true });');
+lines.push("      bootFs.appendFileSync(bootPath.join(errDir, 'boot-error.log'), '[' + new Date().toISOString() + '] ' + String(error && error.stack || error) + '\\n', 'utf8');");
+lines.push('    } catch (_) {}');
+lines.push("    try { if (rootWindow.console && rootWindow.console.error) rootWindow.console.error('[WitchPace] boot failed', error); } catch (_) {}");
+lines.push('  }');
+lines.push("}(typeof window !== 'undefined' ? window : this));");
+lines.push('');
+const bundle = lines.join('\n');
+new vm.Script(bundle, { filename: 'WitchPace/script.js' });
+const out = path.join(root, 'release', 'WitchPace', 'script.js');
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, bundle, 'utf8');
+const sha = crypto.createHash('sha256').update(bundle).digest('hex');
+process.stdout.write(JSON.stringify({ version: version, fingerprint: fingerprint, bundle: out, bytes: Buffer.byteLength(bundle), sha256: sha }, null, 2) + '\n');

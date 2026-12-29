@@ -1,0 +1,3 @@
+const fs=require('fs');const L=fs.readFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/decoded_chunks.txt','utf8').split(/\r?\n/);
+for(let i=67000;i<L.length;i++){const m=L[i].match(/^\s*(?:var\s+)?([A-Za-z_$][\w$]*)(?:\.prototype)?\.prototype\.([\w$]+)\s*=/);if(m&&/Card|Keyword|Desc|Tips|Battle|Drag|Hand|Tooltip/i.test(m[1]+'.'+m[2]))console.log((i+1)+' '+m[1]+'.'+m[2]);}
+console.log('---classes---');for(let i=67000;i<L.length;i++){if(/^(var|class) [A-Za-z_$][\w$]*(Card|Keyword|Tips|Battle|Drag|Hand|Tooltip)/i.test(L[i].trim()))console.log((i+1)+' '+L[i].trim().slice(0,90));}

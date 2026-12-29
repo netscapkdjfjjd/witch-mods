@@ -1,0 +1,2 @@
+const fs=require('fs'); const s=fs.readFileSync(process.argv[2],'utf8');
+for(const term of ['Config.z1','z1:','"z1"','z1=']){let i=0,n=0; while((i=s.indexOf(term,i))>=0&&n<12){console.log(term,i,JSON.stringify(s.slice(Math.max(0,i-80),i+180))); i+=term.length;n++;} console.log('count shown',n)}

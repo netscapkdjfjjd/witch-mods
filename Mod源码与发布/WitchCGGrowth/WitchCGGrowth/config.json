@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "debug": false,
+  "suppressDefeatCGPoints": true,
+  "hideDefeatPlusOne": true,
+  "firstVictoryPoints": 1,
+  "firstEncounterPoints": 0,
+  "requireCG": true,
+  "excludeActorIds": [
+    1005
+  ],
+  "defeatPointWindowMs": 2500,
+  "rewriteStudyHint": true,
+  "studyHintText": "战败CG只收录图鉴，不再给点；首次击败敌人可获得1点粉红黏液（每个敌人一次）。",
+  "illustrationsEnabled": true,
+  "illustrationAutoScan": true,
+  "illustrationDir": "mod/WitchCGGrowth/cg",
+  "illustrations": {},
+  "illustrationKeys": true
+}

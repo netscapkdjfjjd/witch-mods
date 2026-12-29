@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# 客户端逆向源码与解密产物见私人仓库 witch-reverse-engineering
+逆向与诊断/
+Mod源码与发布/WitchQoL/research/startup-research.json
+Mod源码与发布/WitchQoL/research/decoded_chunks.txt
+Mod源码与发布/WitchQoL/research/stages/
+Mod源码与发布/WitchQoL/research/workshop/
+Mod源码与发布/WitchQoL/research/native-ui-study/
+Mod源码与发布/WitchTacticalInfo/diagnostics/original-static-source.js
+Mod源码与发布/WitchTacticalInfo/diagnostics/original-static-source-v2.txt
+Mod源码与发布/WitchTacticalInfo/diagnostics/decoded-custom/
+Mod源码与发布/WitchTacticalInfo/diagnostics/art-inspect/
+Mod源码与发布/WitchDeckRead/research/decoded-104.js
+*.decoded.png

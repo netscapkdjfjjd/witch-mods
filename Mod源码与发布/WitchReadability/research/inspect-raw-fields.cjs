@@ -1,0 +1,4 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json');
+const u=j['asset/json/ui/data/ui22.json'];
+function walk(v,path){for(const x of v||[]){if(!x)continue; const p=path.concat(x.name||'?'); if(/卡牌|关键词|名字|描述|法力消耗|冷却|储血袋/.test(x.name||'') && x.type!=='UIGUI'){const o={}; for(const k of Object.keys(x)){if(k==='children')continue; const val=x[k]; if(typeof val==='string'&&val.length>110)continue; if(typeof val==='object'){ if(val===null||Object.keys(val).length<8)o[k]=val; } else o[k]=val;} const idx=JSON.stringify(o); console.log(p.slice(-2).join('/'),idx.length>1500?idx.slice(0,1500):idx);} walk(x.children,p);}}
+walk(u.root.children,[]);

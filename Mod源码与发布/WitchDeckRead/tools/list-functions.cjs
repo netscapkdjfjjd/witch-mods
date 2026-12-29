@@ -1,0 +1,2 @@
+const fs=require('fs');
+for(const i of [3,4,8,12,28,65,68,102,103,104]){let s=fs.readFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchDeckRead/research/decoded-'+i+'.js','utf8').replace(/^\uFEFF/,'');let names=[...s.matchAll(/function\s+([\w\u4e00-\u9fff]+)\s*\(/g)].map(m=>m[1]);let assigns=[...s.matchAll(/([\w\u4e00-\u9fff]+)\s*=\s*function\s*\(/g)].map(m=>m[1]);console.log('\n## '+i+' functions '+[...new Set(names)].slice(0,100).join(','));console.log('assigns '+[...new Set(assigns)].slice(0,80).join(','));console.log(s.slice(0,420));}

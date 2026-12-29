@@ -1,0 +1,6 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json');
+const u=j['asset/json/ui/data/ui22.json'];
+const out={uiId:22,source:'native ui22 initial layout',slots:[]};
+for(let i=1;i<=3;i++){const c=u.root.children.find(x=>x.name==='卡牌'+i);if(!c)throw Error('missing');const s={key:'hand'+i,label:'手牌 '+i,card:c.id,fields:{name:null,description:null,cost:null,keyword1:null,keyword2:null},masks:[],measured:{}};for(const x of c.children){if(x.name==='名字'+i)s.fields.name=x.id;if(x.name==='描述'+i)s.fields.description=x.id;if(x.name==='法力消耗'+i)s.fields.cost=x.id;if(/看不见卡牌/.test(x.name))s.masks.push({id:x.id,name:x.name});if(x.name==='关键词框1'||x.name==='关键词框2'){const kid=x.children.find(k=>k.type==='UIString');if(kid){if(x.name.endsWith('1'))s.fields.keyword1=kid.id;else s.fields.keyword2=kid.id;}}} for(const [id,fs] of [['name',15],['description',11]]){const x=c.children.find(q=>q.id===s.fields[id]);s.measured[id]=[x.fontSize,x.width,x.height];}out.slots.push(s);}
+import('node:fs').then(fs=>fs.writeFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchReadability/research/native-bindings.json',JSON.stringify(out,null,2)));
+console.log(JSON.stringify(out,null,1));

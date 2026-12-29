@@ -1,0 +1,4 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json');
+const x=j['asset/json/ui/data/ui22.json'].root;
+function walk(n,d=0){const keys=['label','text','font','fontSize','color','align','visible','show','isOpen','showOnEditor','isBindingVarID','bindingVarID','onChangeFragEvent','image','image1','guiID','itemModelGUI']; let s=' '.repeat(d*2)+n.type+' '+(n.name||'')+' @'+n.x+','+n.y+' '+n.width+'x'+n.height;for(const k of ['label','text','font','fontSize','color','image','guiID','show','isOpen','isBindingVarID','bindingVarID','onChangeFragEvent']){if(n[k]!==undefined)s+=' '+k+'='+JSON.stringify(n[k]);} console.log(s); for(const c of n.children||[])walk(c,d+1);}
+walk(x); console.log('ROOT keys',Object.keys(x));

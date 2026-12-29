@@ -1,0 +1,24 @@
+{
+  "publishedFileId": 3864964093,
+  "createdAt": "2026-12-28T16:23:46+0800",
+  "title": "WitchBalance — 战斗平衡补丁（护甲×1.6 · 控制2回合 · 降波动）",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\balance-content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_balance\\01_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_balance\\02_changes.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_balance\\03_dodge_guard.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_balance\\04_usage.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T17:19:54+0800",
+  "changeNote": "v0.3.2：集群（每层=一次满血复活）新增每场战斗总获得上限——生命上限 >10 的怪最多获得 5 层、≤10 的怪最多 3 层（可切固定上限）；同时层数上限 2 继续生效；保留 v0.3.1 闪避回滚；预览图/说明同步更新",
+  "previewCleanup": {
+    "replacedOldPreviews": 4,
+    "kept": [
+      "01_hero.jpg",
+      "02_changes.jpg",
+      "03_dodge_guard.jpg",
+      "04_usage.jpg"
+    ]
+  }
+}

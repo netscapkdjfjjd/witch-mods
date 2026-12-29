@@ -1,0 +1,6 @@
+const j=require('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json');
+const k='asset/json/custom/customModuleSetting/cmSetting1.json';
+function walk(v,path,out,depth){if(depth>8||out.length>120)return; if(v&&typeof v==='object'){ if(v.varName||v.compName||v.script||v.code)out.push(path+' '+(v.varName||v.compName||v.alias||'')+' '+Object.keys(v).slice(0,12).join(',')); for(const [a,b] of Object.entries(v))walk(b,path+'/'+a,out,depth+1);}}
+const out=[];walk(j[k],'',out,0);console.log(out.slice(0,90).join('\n'));
+console.log('--- module names'); for(const id of Object.keys(j).filter(k=>k.includes('customModuleList'))){console.log(id,JSON.stringify(j[id]).slice(0,1500));}
+console.log('--- block attrs'); for(const block of j[k].blockList){console.log('block',block.name, block.blockAttrs.length); for(const a of block.blockAttrs.slice(0,40)){console.log(' ',a.attr.varName,a.attr.varType,JSON.stringify(a.attr.defaultValue).slice(0,120),JSON.stringify(a.attr.compData).slice(0,130));}}

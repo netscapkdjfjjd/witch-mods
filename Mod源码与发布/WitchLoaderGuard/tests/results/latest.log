@@ -1,0 +1,185 @@
+魔女黏糊笔记 · witch-loader-guard-v3 隔离验证
+time(UTC)=2026-12-28T02:17:26.306Z node=v24.22.3
+installer=D:\360\witch-loader-guard\install.ps1
+work=D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568
+
+TEST 真实输入只读检查：根脚本、参考 loader、AllAssets
+root: 9000668 bytes, sha256=9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285
+start marker at char 7427460, end marker at char 7433202
+root classification=original-vulnerable: loopOriginal=2, loopGuarded=0, refOriginalTail=5
+AllAssets: 14779 bytes, sha256=e46a0603f7189285334954fd1e40e221769a0d7b63e657cfc134cbaed8b13cee
+RESULT PASS
+
+TEST 参考源码变换：只重命名执行循环游标与 5 处 [i]，可逆且不碰别的代码
+decoded loader: 2533 chars
+renamed: 1 execution-loop header + 5 [i] references; parse-loop header and all other bytes untouched; round-trip exact
+RESULT PASS
+
+TEST 安装器生命周期：真实根脚本副本的 DryRun/安装/幂等/校验/卸载/升级/异常
+fixture script copy: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+source sha256=9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285; expected patched bytes=9000860 (delta=+192)
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Check
+[witch-loader-guard] 游戏目录（只读检查）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 (9000668 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 回执：无（D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\state-f9c6e53d94fa4539.json）
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -DryRun
+[witch-loader-guard] 游戏目录（只读预览）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 (9000668 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] DRY-RUN：将只修改 loader 执行循环的 1 个 for 头和 5 处 [i] 引用（9000668 -> 9000860 bytes，delta=192）。
+[witch-loader-guard] DRY-RUN：原 SHA-256 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 -> 预计算 SHA-256 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0；未写 script.js、备份或回执。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 (9000668 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 已安装 v3 索引隔离补丁：仅修改 loader 执行循环的 1 个 for 头和 5 处 [i] 引用（9000668 -> 9000860 bytes，delta=192）。
+[witch-loader-guard] 备份：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\script.20261228-021734891.9032ebdbe8ec.bak
+[witch-loader-guard] SHA-256：9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 -> 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0
+[witch-loader-guard] 回执：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\state-f9c6e53d94fa4539.json
+[witch-loader-guard] 未修改 mod.txt、任何 mod 源码或其他游戏文件。请再看一次 -Check；重启游戏后生效。
+patched bytes=9000860; delta=+192; exactly equals guardEncodedLatin output
+backup verified byte-for-byte; receipt restoredAtUtc=null
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0 (9000860 bytes)
+[witch-loader-guard] loader status: patched (loopOriginal=1, loopGuarded=1, refOriginalTail=0, refGuardedTail=5, start=1, end=1)
+[witch-loader-guard] 结论：已安装 v3 索引隔离补丁：loader 执行循环使用独立游标，mod 顶层全局共享语义保持原样。
+[witch-loader-guard] 已安装：检测到本补丁的守卫标记；未写任何文件（幂等）。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Check
+[witch-loader-guard] 游戏目录（只读检查）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0 (9000860 bytes)
+[witch-loader-guard] loader status: patched (loopOriginal=1, loopGuarded=1, refOriginalTail=0, refGuardedTail=5, start=1, end=1)
+[witch-loader-guard] 结论：已安装 v3 索引隔离补丁：loader 执行循环使用独立游标，mod 顶层全局共享语义保持原样。
+[witch-loader-guard] 回执：patchId=witch-loader-guard-v3, installedAtUtc=2026-12-28T02:17:35.1195931Z, backupExists=True, backupValid=True
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0 (9000860 bytes)
+[witch-loader-guard] loader status: patched (loopOriginal=1, loopGuarded=1, refOriginalTail=0, refGuardedTail=5, start=1, end=1)
+[witch-loader-guard] 结论：已安装 v3 索引隔离补丁：loader 执行循环使用独立游标，mod 顶层全局共享语义保持原样。
+[witch-loader-guard] 已卸载：已按备份逐字节还原 script.js（SHA-256 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285）。备份保留：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\script.20261228-021734891.9032ebdbe8ec.bak
+[witch-loader-guard] 未删除备份或回执；mod.txt 与其他文件未被改动。
+uninstall restored exact original hash; backup and receipt retained
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 (9000668 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 无需卸载：script.js 已是原始未修复布局；未写任何文件。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 (9000668 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 已安装 v3 索引隔离补丁：仅修改 loader 执行循环的 1 个 for 头和 5 处 [i] 引用（9000668 -> 9000860 bytes，delta=192）。
+[witch-loader-guard] 备份：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\script.20261228-021749684.9032ebdbe8ec.bak
+[witch-loader-guard] SHA-256：9032ebdbe8ec0d7e32649d35cff6e8fe84c146978af92b8adc12c534ec438285 -> 5d8ad87f3dd5f8860d4d6a32ec1c9316cabfd163fbefda3c8a9c10c7ce5234d0
+[witch-loader-guard] 回执：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\state-f9c6e53d94fa4539.json
+[witch-loader-guard] 未修改 mod.txt、任何 mod 源码或其他游戏文件。请再看一次 -Check；重启游戏后生效。
+second install cycle succeeded; backup count=2
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38 (9000734 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 无需卸载：script.js 已是原始未修复布局；未写任何文件。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38 (9000734 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 已安装 v3 索引隔离补丁：仅修改 loader 执行循环的 1 个 for 头和 5 处 [i] 引用（9000734 -> 9000926 bytes，delta=192）。
+[witch-loader-guard] 备份：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\script.20261228-021755922.4d1414de161d.bak
+[witch-loader-guard] SHA-256：4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38 -> 2d091a82deb37c413e5382aa59644bf21e6a90466d93a57726dcd416919f3ec5
+[witch-loader-guard] 回执：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\state-f9c6e53d94fa4539.json
+[witch-loader-guard] 未修改 mod.txt、任何 mod 源码或其他游戏文件。请再看一次 -Check；重启游戏后生效。
+simulated updated upstream: old receipt ignored safely; new backup captures updated file and install succeeds
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 2d091a82deb37c413e5382aa59644bf21e6a90466d93a57726dcd416919f3ec5 (9000926 bytes)
+[witch-loader-guard] loader status: patched (loopOriginal=1, loopGuarded=1, refOriginalTail=0, refGuardedTail=5, start=1, end=1)
+[witch-loader-guard] 结论：已安装 v3 索引隔离补丁：loader 执行循环使用独立游标，mod 顶层全局共享语义保持原样。
+[witch-loader-guard] 回执警告：备份文件缺失；改用精确反向替换。
+[witch-loader-guard] 已卸载：已精确反向替换 v3 索引标记（SHA-256 4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38），保留 script.js 的其余字节。
+[witch-loader-guard] 未删除备份或回执；mod.txt 与其他文件未被改动。
+missing-backup fallback restored exact updated-upstream bytes
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38 (9000734 bytes)
+[witch-loader-guard] loader status: original-vulnerable (loopOriginal=2, loopGuarded=0, refOriginalTail=5, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：原始未修复，mod 共享 loader 的 for(var i...) 变量。
+[witch-loader-guard] 已安装 v3 索引隔离补丁：仅修改 loader 执行循环的 1 个 for 头和 5 处 [i] 引用（9000734 -> 9000926 bytes，delta=192）。
+[witch-loader-guard] 备份：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\script.20261228-021803112.4d1414de161d.bak
+[witch-loader-guard] SHA-256：4d1414de161d46e9adccd2e13a9d8b78bec6efd8aebb3ec8edf310888bec4f38 -> 2d091a82deb37c413e5382aa59644bf21e6a90466d93a57726dcd416919f3ec5
+[witch-loader-guard] 回执：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups\state-f9c6e53d94fa4539.json
+[witch-loader-guard] 未修改 mod.txt、任何 mod 源码或其他游戏文件。请再看一次 -Check；重启游戏后生效。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: 1eb6a843c5e11bd95e3ba040ecf6ceb4f0156792866a3d1d5da5526298c5a1f7 (9000966 bytes)
+[witch-loader-guard] loader status: patched (loopOriginal=1, loopGuarded=1, refOriginalTail=0, refGuardedTail=5, start=1, end=1)
+[witch-loader-guard] 结论：已安装 v3 索引隔离补丁：loader 执行循环使用独立游标，mod 顶层全局共享语义保持原样。
+[witch-loader-guard] 回执提示：当前 script.js 与上次安装记录不同（可能游戏更新或文件已变化）；不盲还原旧备份。
+[witch-loader-guard] 已卸载：已精确反向替换 v3 索引标记（SHA-256 5b1f1a1782dcbbbf0f4161aaa97d09be7cb5fdb88992738813cbb3ce5ca33783），保留 script.js 的其余字节。
+[witch-loader-guard] 未删除备份或回执；mod.txt 与其他文件未被改动。
+hash-mismatch fallback reversed only the v3 index markers and preserved later local suffix
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: c71cbf100e62d3014a9c5689bf056d9e2c1571bc851f9715d6300c0f49058b0e (9000668 bytes)
+[witch-loader-guard] loader status: unknown (loopOriginal=1, loopGuarded=0, refOriginalTail=0, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：未知的 script.js / loader 布局；本工具不会猜测或写入。
+[witch-loader-guard] 拒绝安装：此版本的 script.js 不符合已确认的编码布局（更新可能改写了 loader）。未写任何文件。
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Check
+[witch-loader-guard] 游戏目录（只读检查）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: c71cbf100e62d3014a9c5689bf056d9e2c1571bc851f9715d6300c0f49058b0e (9000668 bytes)
+[witch-loader-guard] loader status: unknown (loopOriginal=1, loopGuarded=0, refOriginalTail=0, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：未知的 script.js / loader 布局；本工具不会猜测或写入。
+[witch-loader-guard] 回执：patchId=witch-loader-guard-v3, installedAtUtc=2026-12-28T02:18:03.3054924Z, backupExists=True, backupValid=True
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -GameDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game -BackupDir D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\backups -Uninstall
+[witch-loader-guard] 游戏目录（操作目标）：D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game
+[witch-loader-guard] script: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568\installer\game\script.js
+[witch-loader-guard] SHA-256: c71cbf100e62d3014a9c5689bf056d9e2c1571bc851f9715d6300c0f49058b0e (9000668 bytes)
+[witch-loader-guard] loader status: unknown (loopOriginal=1, loopGuarded=0, refOriginalTail=0, refGuardedTail=0, start=1, end=1)
+[witch-loader-guard] 结论：未知的 script.js / loader 布局；本工具不会猜测或写入。
+[witch-loader-guard] 拒绝卸载：无法确认此 script.js 的加载器布局；未写任何文件。
+unknown loader layout: install/check/uninstall returned 2 and left all files byte-identical
+INSTALLER_LIFECYCLE_OK
+RESULT PASS
+
+TEST 真实 loader + 真实 AllAssets：原版跳过后续 mod，v3 全部执行且跨 mod 全局共享不变
+fixture workshop asset files: 35 (flag=1, image=30, json=4)
+ORIGINAL real loader: events=["Prelude"] (following mods skipped), alerts=0
+ORIGINAL AllAssets executed: safeTest=function, onLoaded=function, JSON_print_0=object, Apply=function; derailed i=35
+GUARDED real loader: events=["Prelude","AfterCardInheritProbe","AfterSurrenderProbe","AfterStartingLoadoutProbe","ExplicitCursorPolluter","LastProbe"], alerts=0
+GUARDED AllAssets executed: safeTest=function, onLoaded=function
+GUARDED v3 cursor after loop=7 (modcount=7); global i left by mods="c" (harmless)
+GUARDED cross-mod globals: JSON_print_0=object (jsonKeys=4), Apply=function, stack=object, print_cnt=boolean, sharedFromPrelude=shared-prelude, exportedByAfter=after-export
+REAL_ALLASSETS_CARDINHERIT_DEPENDENCIES_OK
+RESULT PASS
+
+TEST 通用污染与严格模式：for-in / 显式 var i 不再破坏循环，严格模式语义不变
+ORIGINAL generic: events=["A_Pre","B_StrictProbe","C_ForInPolluter"]; global i=NaN (NaN)
+GUARDED generic: events=["A_Pre","B_StrictProbe","C_ForInPolluter","D_AfterPolluter","E_Last"]; cursor=5; strict this===window; strict var isolated
+GENERIC_AND_STRICT_OK
+RESULT PASS
+
+
+SUMMARY: passed=5, failed=0, total=5
+Temporary work directory cleaned: D:\360\witch-loader-guard\tests\.work\run-20261228021726303-6568

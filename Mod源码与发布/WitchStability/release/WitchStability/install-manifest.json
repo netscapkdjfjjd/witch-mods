@@ -1,0 +1,13 @@
+{
+  "schema": "witch-stability.package/1",
+  "name": "WitchStability",
+  "version": "0.2.0",
+  "game": "魔女黏糊笔记",
+  "sha256": "ff3b2983c25b8130b7bc340cf2136b08dc0b0ec6856962c11f2f259262794cc4",
+  "bytes": 48908,
+  "entry": "WitchStability:on",
+  "target": "mod/WitchStability/script.js",
+  "runtimeWritesToDisk": false,
+  "nativeGettersObserved": true,
+  "automaticRecovery": false
+}

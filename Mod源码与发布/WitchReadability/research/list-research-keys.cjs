@@ -1,0 +1,4 @@
+const fs=require('fs'); const p='D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/startup-research.json';
+const j=JSON.parse(fs.readFileSync(p,'utf8')); const ks=Object.keys(j); console.log('keys',ks.length);
+const groups={}; for(const k of ks){const a=k.split('/'); const g=a.slice(0,3).join('/'); groups[g]=(groups[g]||0)+1;} console.log(groups);
+for(const k of ks){if(/script|code|project|game|system|ui|UI|card|卡|data\/|battle|战斗/i.test(k) && !k.startsWith('asset/json/dialog/data/')){ console.log(k, typeof j[k]==='string'?j[k].length:Array.isArray(j[k])?'array '+j[k].length:Object.keys(j[k]||{}).slice(0,8).join(',')); }}

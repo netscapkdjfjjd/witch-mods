@@ -1,0 +1,120 @@
+﻿[ 'root', 'id', 'instanceClassName', 'hasRootCommand', 'lock' ]
+[ 'root', 'id', 'instanceClassName', 'hasRootCommand', 'lock' ]
+--- root shape
+root object [ 'children' ]
+ 菜单背景 @2051,69 195x348 [UIBitmap]
+ 攻击按钮 @2066,83 165x50 [UIButton] fs=24
+ 技能按钮 @2066,137 165x50 [UIButton] fs=24
+ 道具按钮 @2066,191 165x50 [UIButton] fs=24
+ 防御按钮 @2066,245 165x50 [UIButton] fs=24
+ 状态按钮 @2066,299 165x50 [UIButton] fs=24
+ 自动按钮 @2066,353 165x50 [UIButton] fs=24
+ 卡牌1 @787,852 207x292 [UIBitmap]
+  名字1 @0,188 206x20 [UIString] fs=15 text="$1061"
+  描述1 @24,209 159x61 [UIString] fs=11 text="$1067"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗1 @-11,3 56x32 [UIVariable] fs=22
+  魔女香水 @-3,143 48x48 [UIBitmap]
+  法力不足 @12,128 194x54 [UIString] fs=44 text="法力不足"
+  无法使用 @13,128 194x54 [UIString] fs=44 text="无法使用"
+  诅咒看不见卡牌 @0,0 207x292 [UIBitmap]
+  卡牌判定框 @0,0 205x240 [UIBitmap]
+  关键词框1 @9,-63 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @8,-124 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+ 卡牌2 @1010,852 207x292 [UIBitmap]
+  名字2 @0,188 206x20 [UIString] fs=15 text="$1062"
+  描述2 @24,209 159x61 [UIString] fs=11 text="$1068"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗2 @-11,3 56x32 [UIVariable] fs=22
+  魔女香水 @-3,143 48x48 [UIBitmap]
+  法力不足 @12,128 194x54 [UIString] fs=44 text="法力不足"
+  无法使用 @13,128 194x54 [UIString] fs=44 text="无法使用"
+  诅咒看不见卡牌 @0,0 207x292 [UIBitmap]
+  千目看不见卡牌 @0,0 207x292 [UIBitmap]
+  卡牌判定框 @0,0 205x240 [UIBitmap]
+  关键词框1 @9,-63 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @8,-124 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+ 卡牌3 @1227,852 207x292 [UIBitmap]
+  名字3 @0,188 206x20 [UIString] fs=15 text="$1063"
+  描述3 @24,209 159x61 [UIString] fs=11 text="$1069"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗3 @-11,3 56x32 [UIVariable] fs=22
+  魔女香水 @-3,143 48x48 [UIBitmap]
+  法力不足 @10,131 194x54 [UIString] fs=44 text="法力不足"
+  无法使用 @13,128 194x54 [UIString] fs=44 text="无法使用"
+  诅咒看不见卡牌 @0,0 207x292 [UIBitmap]
+  千目看不见卡牌 @0,0 207x292 [UIBitmap]
+  卡牌判定框 @0,0 205x240 [UIBitmap]
+  关键词框1 @9,-63 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @8,-124 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+ 跳过回合 @1947,725 34x33 [UIBitmap]
+  按钮 @-210,-40 173x52 [UIButton] fs=24
+ 主动1 @1568,902 207x292 [UIBitmap]
+  名字4 @0,188 206x20 [UIString] fs=15 text="$1051"
+  描述4 @24,209 159x61 [UIString] fs=11 text="$1053"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗4 @-11,3 59x32 [UIVariable] fs=22
+  冷却 @170,3 37x37 [UIBitmap]
+  冷却4 @160,4 57x35 [UIVariable] fs=22
+  扳手 @199,159 22x66 [UIBitmap]
+  半叉上 @153,133 37x18 [UIBitmap]
+  半叉下 @190,169 37x18 [UIBitmap]
+  储血袋1 @-20,26 138x60 [UIVariable] fs=39
+  法力不足 @13,128 194x54 [UIString] fs=44 text="法力不足"
+  无法使用 @13,128 194x54 [UIString] fs=44 text="无法使用"
+  主动1冷却 @103.5,146 207x292 [UIBitmap]
+   图片 @49,89 111x111 [UIBitmap]
+  冷却1 @16,70 175x152 [UIVariable] fs=60
+  冷却中 @37,59 144x54 [UIString] fs=44 text="冷却中"
+  关键词框1 @9,-63 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @8,-124 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+ 主动2 @1790,902 207x292 [UIBitmap]
+  名字5 @0,188 206x20 [UIString] fs=15 text="$1052"
+  描述5 @24,209 159x61 [UIString] fs=11 text="$1054"
+  法力消耗 @0,0 36x40 [UIBitmap]
+  法力消耗5 @-11,3 59x32 [UIVariable] fs=22
+  冷却 @170,3 37x37 [UIBitmap]
+  冷却5 @160,4 57x35 [UIVariable] fs=22
+  扳手 @199,159 22x66 [UIBitmap]
+  半叉上 @153,133 37x18 [UIBitmap]
+  半叉下 @190,169 37x18 [UIBitmap]
+  储血袋2 @-20,26 138x60 [UIVariable] fs=39
+  法力不足 @12,128 194x54 [UIString] fs=44 text="法力不足"
+  无法使用 @13,128 194x54 [UIString] fs=44 text="无法使用"
+  主动2冷却 @103.5,146 207x292 [UIBitmap]
+   图片 @49,89 111x111 [UIBitmap]
+  冷却2 @16,70 175x152 [UIVariable] fs=60
+  冷却中 @37,59 144x54 [UIString] fs=44 text="冷却中"
+  关键词框1 @9,-63 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @8,-124 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+ 偷看 @1740,124 60x60 [UIBitmap]
+  数值变量 @65,41 200x30 [UIVariable] fs=24
+  文本 @-68,-18 200x30 [UIString] fs=17 text="偷看"
+ 敌方卡牌 @1743,314 207x292 [UIBitmap]
+  紫鸩 @27,55 55x47 [UIBitmap]
+  名字6 @0,188 206x20 [UIString] fs=15 text="$1064"
+  描述6 @24,209 159x61 [UIString] fs=11 text="$1070"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗6 @-11,3 56x32 [UIVariable] fs=22
+  法力不足 @13,127 194x54 [UIString] fs=44 text="法力不足"
+  关键词框1 @-196,2 190x59 [UIBitmap]
+   关键词1 @9,9 172x41 [UIString] fs=12 text="$1075"
+  关键词框2 @-196,64 190x59 [UIBitmap]
+   关键词2 @9,9 172x41 [UIString] fs=12 text="$1076"
+  诅咒看不见卡牌 @0,0 207x292 [UIBitmap]
+  千目看不见卡牌 @0,0 207x292 [UIBitmap]
+ 演出卡牌 @530,669 207x292 [UIBitmap]
+  名字1 @0,188 206x20 [UIString] fs=15 text="$1077"
+  描述1 @24,209 159x61 [UIString] fs=11 text="$1078"
+  法力消耗 @0,1 36x40 [UIBitmap]
+  法力消耗1 @-11,3 56x32 [UIVariable] fs=22

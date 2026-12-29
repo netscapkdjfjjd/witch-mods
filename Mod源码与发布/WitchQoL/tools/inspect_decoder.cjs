@@ -1,0 +1,5 @@
+const fs=require('fs'),vm=require('vm'); const cap=fs.readFileSync(process.argv[2],'utf8');
+const sandbox={console}; sandbox.window=sandbox; sandbox.globalThis=sandbox; const before=new Set(Object.getOwnPropertyNames(sandbox)); const ctx=vm.createContext(sandbox); before.add('console'); before.add('window'); before.add('globalThis');
+vm.runInContext(cap,ctx,{timeout:5000});
+let rows=Object.getOwnPropertyNames(sandbox).filter(k=>!before.has(k)&&typeof sandbox[k]==='function').map(k=>k+' = '+sandbox[k].toString().slice(0,1600)); console.log('functions',rows.length); console.log(rows.join('\n---\n'));
+const vals=Object.getOwnPropertyNames(sandbox).filter(k=>!before.has(k)); console.log('custom total',vals.length,'strings',vals.filter(k=>typeof sandbox[k]==='string').length,'other',vals.filter(k=>!['string','function'].includes(typeof sandbox[k])).map(k=>k+':'+typeof sandbox[k]).join(','));

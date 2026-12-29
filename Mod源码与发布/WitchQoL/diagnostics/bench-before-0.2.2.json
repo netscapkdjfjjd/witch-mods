@@ -1,0 +1,55 @@
+{
+  "label": "before-0.2.2",
+  "core": "D:\\360\\witch-qol\\diagnostics\\bench-core-0.2.2.js",
+  "coreSha256": "a551acc5253eb409",
+  "fixture": {
+    "backups": 24,
+    "saveBytes": 460800,
+    "saves": 12,
+    "repeatList": 20
+  },
+  "coldListMs": 75.88,
+  "warmListMs": {
+    "avg": 65.92,
+    "min": 53.2,
+    "p50": 65.2,
+    "p95": 95.29,
+    "max": 95.29
+  },
+  "dedupeListMs": {
+    "avg": 65.83,
+    "min": 56.61,
+    "p50": 63.66,
+    "p95": 93.59,
+    "max": 93.59
+  },
+  "createSnapshotMs": {
+    "avg": 140.35,
+    "min": 127.9,
+    "p50": 139.62,
+    "p95": 152.46,
+    "max": 152.46
+  },
+  "postPruneListMs": {
+    "avg": 61.41,
+    "min": 52.23,
+    "p50": 63.38,
+    "p95": 67.49,
+    "max": 67.49
+  },
+  "refreshListMs": {
+    "avg": 62.76,
+    "min": 56.71,
+    "p50": 63.41,
+    "p95": 67.86,
+    "max": 67.86
+  },
+  "hotPathMs": {
+    "avg": 203.1,
+    "min": 189.86,
+    "p50": 204.33,
+    "p95": 219.69,
+    "max": 219.69
+  },
+  "cache": null
+}

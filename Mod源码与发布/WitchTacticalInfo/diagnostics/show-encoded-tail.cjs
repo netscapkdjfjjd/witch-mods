@@ -1,0 +1,2 @@
+const fs=require('fs');const lines=fs.readFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchTacticalInfo/diagnostics/original-static-source-v2.txt','utf8').split('\n');
+for(const n of [86706,86768]){const s=lines[n-1];console.log('L'+n,'len '+s.length,'starts',JSON.stringify(s.slice(0,40)),'ends',JSON.stringify(s.slice(-260)));console.log('backticks',s.split('`').length-1);}

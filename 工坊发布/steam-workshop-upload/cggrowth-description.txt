@@ -1,0 +1,73 @@
+[h1]WitchCGGrowth — 魔女黏糊笔记 · 战败CG只收录图鉴，技能点改由首次击败发放[/h1]
+[b]解锁新的战败 CG 不再给粉红黏液；每个带战败 CG 的敌人首次被击败 +1 点（34 个敌人 × 1 = 34 点）。[/b]
+
+WitchCGGrowth 是适用于《魔女黏糊笔记》1.14 的客户端本地 Mod。它把「战败 CG 收集」和「粉红黏液（魔女研究技能点）」拆开：解锁新的战败 CG 只收录图鉴，不再给点；技能点改为「每个敌人首次被击败 +1」。不用再为了技能点去送命——想点满技能树，就去赢。
+
+[h2]它改了什么[/h2]
+[list]
+[*][b]战败 CG 不给点了[/b]：原版战败结算会执行「世界变量 15014 +1」并显示「粉红黏液+1」；Mod 回退这次 +1，并阻止 +1 提示出现。解锁的 CG 照常进入收藏。
+[*][b]首次击败 +1[/b]：战斗胜利时按本场敌人记录；每个敌人第一次被击败 +1 粉红黏液（写入世界变量 15014，玩家变量 66 同步）。每个敌人只给一次。
+[*][b]计数范围[/b]：只统计带战败 CG 的敌人（actor.cg 非空，共 34 个）；无 CG 的练习纸人 1005 不计。宝箱怪 1001、紫鸩 1004 与各层 Boss 均计入。
+[*][b]界面说明[/b]：魔女研究界面里悬停左下角「粉红黏液」标签，原来的「每次解锁一张新的战败cg可获取1点粉红粘液…」已替换为新规则说明。
+[*][b]CG 仍可随时回看[/b]：已解锁的战败 CG 走游戏原有入口——右键菜单打开图鉴界面，点「看看你的 CG」即可。本 Mod 不改这部分。
+[/list]
+
+[h2]为什么改[/h2]
+[list]
+[*]原版把「输」做成正收益：想拿技能点，就得故意被打败；很多敌人正常打根本死不了，只能刻意送命。
+[*]收集图鉴和肉鸽鼓励通关的方向相反。现在：图鉴归图鉴，技能点归胜利。
+[/list]
+
+[h2]数值（游戏 1.14 实测）[/h2]
+[list]
+[*]粉红黏液 = 世界变量 15014；界面显示用的玩家变量 66 是它的镜像。
+[*]魔女研究 14 项升级合计 30 点（可随时开关退点）。带战败 CG 的敌人 34 个 × 首次击败 1 点 = 最多 34 点，点满还余 4 点。
+[*]其他 +1 来源不动：粉色成就（ws130）+1、帽子对话的手动加减、免肝作弊按钮 +20。
+[/list]
+
+[h2]安装[/h2]
+[list]
+[*]创意工坊点「订阅」，等待条目下载完成。
+[*]确认 mod.txt 里有 WitchCGGrowth:on（放在靠前位置即可）。启动器通常会自动添加；若没有请手动加一行。
+[*]重启游戏，标题栏显示「mod版本」即已启用。本 Mod 不支持运行中热加载。
+[/list]
+
+[h2]配置（可选）[/h2]
+[code]
+{
+  "enabled": true,
+  "suppressDefeatCGPoints": true,
+  "firstVictoryPoints": 1,
+  "firstEncounterPoints": 0,
+  "requireCG": true,
+  "excludeActorIds": [1005],
+  "defeatPointWindowMs": 2500,
+  "rewriteStudyHint": true
+}
+[/code]
+[list]
+[*]firstVictoryPoints：每个敌人首次击败给几点，默认 1；改成 2 点满更快。
+[*]firstEncounterPoints：每个敌人首次遭遇给几点，默认 0（只记录）；改成 1 则第一次遇到时也给点。
+[*]suppressDefeatCGPoints 改 false 可恢复原版「战败 CG +1」。
+[*]其他：enabled（总开关）、hideDefeatPlusOne、requireCG、excludeActorIds、rewriteStudyHint、studyHintText、debug。
+[*]配置查找顺序：游戏目录 mod/WitchCGGrowth/config.json（本地安装或玩家覆盖）→ 工坊包内 config.json → 都没有时写入默认配置。工坊订阅者想微调时，从工坊目录复制一份 config.json 到 mod/WitchCGGrowth/config.json 即可；改完执行 WitchCGGrowth.reloadConfig() 或重启游戏。
+[/list]
+
+[h2]记录与诊断[/h2]
+[list]
+[*]首次遭遇 / 首次击败记录写在游戏目录 witchcggrowth/progress.json（不写游戏存档文件；全局一份记录，不按存档槽/周目区分）。
+[*]控制台：WitchCGGrowth.info()（版本 / 钩子 / 当前 15014 与 66 / 已击败列表 / 统计 / 配置）；WitchCGGrowth.resetProgress()（清空记录）；WitchCGGrowth.reloadConfig()。
+[/list]
+
+[h2]兼容与边界[/h2]
+[list]
+[*]只包必要函数：Variable.prototype.setVariable / setSwitch、GameBattle.init / checkBattleIsComplete；调用原实现，不替换游戏逻辑。与其他 Mod 链式共存（例如 Surrender 也包了 GameBattle.init）。
+[*]只读钩子：不修改游戏数据文件、不联网、不改随机数、不增加卡牌或敌人；唯一写入的是自己的记录文件 witchcggrowth/progress.json。
+[*]记录按敌人 actor.id 去重；战败不会补发点数。若在发点后、游戏写档前强退，可能出现「记录已存、点数未存」的边缘情况。
+[*]游戏更新若修改内部变量或函数结构，可能需要适配。
+[*]非官方 Mod，与游戏作者无关；不包含游戏本体、存档或其它 Mod。
+[/list]
+
+[h2]English[/h2]
+[b]WitchCGGrowth v0.1.0 — decouple defeat-CG collection from skill points for 魔女黏糊笔记 1.14[/b]
+Unlocking a defeat CG no longer grants Pink Slime (the research skill point, world variable 15014). Instead, the first victory over each enemy that has a defeat CG grants +1 point (34 enemies × 1 point; the 14 research upgrades cost 30 total). The 15014 +1 from defeat settlement is rolled back and the "+1" indicator is hidden; the research hover hint is rewritten. Achievement bonus points and the built-in cheat button are untouched. Unlocked defeat CGs can still be viewed from the game's existing gallery button ("看看你的CG"). First-victory progress is stored in witchcggrowth/progress.json. Client-side hook mod, read-only, no network; unofficial, not affiliated with the game author.

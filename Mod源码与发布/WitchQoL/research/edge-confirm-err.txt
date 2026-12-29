@@ -1,0 +1,2 @@
+[8640:16868:1227/154911.101:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+913216 bytes written to file D:\360\witch-qol\research\ui-confirm-shot.png

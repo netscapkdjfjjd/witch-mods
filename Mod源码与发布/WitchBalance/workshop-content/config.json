@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "debug": false,
+  "dodgeCards": {
+    "pointPenalty": 0,
+    "skipPositive": true,
+    "skipZeroMultiplier": true
+  },
+  "armorCards": {
+    "bonusMultiplier": 1.6,
+    "onlyPureArmor": true
+  },
+  "dodgeGuard": {
+    "enabled": false
+  },
+  "status": {
+    "bindTurns": 2,
+    "swallowTurns": 2,
+    "chaosEyeTurns": 2,
+    "visualTheftTurns": 2,
+    "clusterMaxStacks": 2,
+    "clusterTotalGainCap": {
+      "enabled": true,
+      "mode": "hp",
+      "hpThreshold": 10,
+      "highHpGains": 5,
+      "lowHpGains": 3,
+      "fixedGains": 4
+    },
+    "poisonLayerCapOnPlayer": 8,
+    "poisonLayerCapOnEnemy": 8,
+    "poisonAmountCapPercent": 50
+  },
+  "hit": {
+    "enabled": true,
+    "minHitChance": 35,
+    "dodgeStatFactor": 0.5
+  },
+  "mimic": {
+    "rewardGold": 30,
+    "rewardExp": 15,
+    "blockFirstTurnDisable": true
+  }
+}

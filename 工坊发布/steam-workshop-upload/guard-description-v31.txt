@@ -1,0 +1,49 @@
+[h1]WitchLoaderGuard v3.1 — 魔女黏糊笔记 · 通用 Mod 加载修复补丁[/h1]
+[b]先装它，再点订阅：让其他 Mod 装得上、不打架。这不是普通 Mod，需要运行一次安装器。[/b]
+
+[h2]它修什么[/h2]
+[list]
+[*]原版内置 Mod 加载器把自身变量放在共享作用域：AllAssets 顶层 for(var i...) 会覆盖加载器的循环游标，排在它后面的 Mod 被静默跳过；其他同名顶层变量也可能搞坏加载。
+[*]mod.txt 解析：带空行时 splice 后不回退游标导致跳过紧邻项；不认 BOM / 行首空白 / CRLF。
+[*]自动追加 <名字>:on 时，原文件无尾换行会粘行。
+[/list]
+
+[h2]v3.1 做了什么[/h2]
+[list]
+[*]整个 loader 收进一个 IIFE，内部状态全部改为 __wl_* 私有；Mod 仍共享同一个函数作用域（兼容 CardInherit 读 codeLS 等），但不能再覆盖 loader 状态，也不会把 loader 变量泄漏到 window。
+[*]保留兼容别名 fs / modList / codeLS，并在每次 Mod eval 前恢复正确值。
+[*]mod.txt：去 BOM、兼容 CRLF/CR/LF、逐行 trim、跳过空行与纯空白行、按 | / : 拆分并 trim；不再边遍历边 splice。
+[*]自动追加：无尾换行先补换行，追加 <名字>:on 并带尾换行；已有条目（on/off）不重复追加。
+[*]跨平台 Node 安装器 install.cjs（Node ≥ 14，无依赖）与离线网页补丁器 patcher.html（手机 / 无 Node 也能用）：只替换 loader 标记内的编码段；按结构识别 original / v3 / v3.1，未知布局拒绝写入；安装前备份，可 --uninstall 还原；临时文件 + rename 原子写。
+[/list]
+
+[h2]它不解决什么[/h2]
+[list]
+[*]Mod 与 Mod 之间仍共享同一函数作用域：同名顶层变量会互相覆盖、显式加载顺序依赖仍在（WitchQoL 要在 WitchFlow 之前、AllAssets 在 CardInherit 之前等）。
+[*]游戏更新改变 loader 结构时会拒装，需要等适配。
+[/list]
+
+[h2]安装（先退出游戏）[/h2]
+[list]
+[*][b]这不是普通 Mod[/b]：创意工坊订阅只用于下载文件，不会自动执行。运行一次安装器即可。
+[*][b]Windows / macOS / Linux（有 Node）[/b]：把本条目内容解压到任意目录，在该目录打开终端：
+[*]node install.cjs --check --game "<游戏目录>"（只读检查）
+[*]node install.cjs --install --game "<游戏目录>"（安装，自动备份）
+[*]node install.cjs --uninstall --game "<游戏目录>"（恢复安装前备份）
+[*]不传 --game 时会自动尝试常见 Steam 路径与 WITCH_GAME_DIR 环境变量。
+[*][b]安卓 / 盖世游戏 / 没有 Node[/b]：打开同目录的 patcher.html（离线网页），选入游戏目录的 script.js，下载补丁版覆盖回去（务必先备份原 script.js）。
+[*]装完重启游戏；标题栏出现「mod版本」即加载器已生效。
+[/list]
+
+[h2]验证与回退[/h2]
+[list]
+[*]v3.1 在本机 1.14（NW.js，9 个 Mod）实机验证：游戏正常启动，WitchFlow / WitchQoL / WitchBalance / WitchReadability 全部加载；window.fs / modList / codeLS / script 等均为 undefined。
+[*]冲突测试：顶层声明 var fs=null, modList=[], codeLS={}, script='clobber', j=-1 ... 的临时 Mod 排最前，仍能加载全部 Mod。
+[*]mod.txt 带 BOM、CRLF、空行、纯空白行均正常；自动追加在无尾换行文件上正确补换行。
+[*]回退：node install.cjs --uninstall（恢复安装前的 script.before-v31.bak），或用 patcher 前备份的原 script.js 覆盖。
+[*]仅识别 1.14 的已知 loader 布局；未知版本拒绝修改。非官方作品，与游戏作者无关。
+[/list]
+
+[h2]English[/h2]
+[b]WitchLoaderGuard v3.1 — mod loader fix for 魔女黏糊笔记 1.14[/b]
+The stock loader evaluates mods in one shared scope, so a mod's top-level var can overwrite the loader's own state (e.g. AllAssets' for(var i...) broke later mods) and its mod.txt parser skips entries after blank lines. v3.1 wraps the loader in a private IIFE (keeping fs/modList/codeLS aliases so existing mods still work), fixes mod.txt parsing (BOM/CRLF/blank lines/whitespace) and auto-append, and ships a dependency-free Node installer (install.cjs: --check/--install/--uninstall/--game) plus a single-file offline web patcher (patcher.html) for no-Node devices. Loader structure is detected (original / v3 / v3.1); unknown layouts are refused and a backup is kept. Mods still share one function scope with each other and explicit load-order dependencies remain. Unofficial, not affiliated with the game author.

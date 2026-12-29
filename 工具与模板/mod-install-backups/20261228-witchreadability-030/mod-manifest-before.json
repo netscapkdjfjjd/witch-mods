@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Path":  "WitchBalance\\config.json",
+        "Size":  574,
+        "Sha256":  "acf94ecbef9cd335514f60ac448f51b32accebcb12a03fc45edc88b9f5e07e65"
+    },
+    {
+        "Path":  "WitchBalance\\README.md",
+        "Size":  4433,
+        "Sha256":  "dc30ee9fd997b54693547a84be004908b4fe513e3b3a9d462226614e11ed7ba9"
+    },
+    {
+        "Path":  "WitchBalance\\script.js",
+        "Size":  15753,
+        "Sha256":  "586fb5e2b250e455a512da0f1d715b3df95844e30be27babec25afb11241f789"
+    },
+    {
+        "Path":  "WitchClickLab\\script.js",
+        "Size":  3173,
+        "Sha256":  "63cdbd417b3ffc4114616ba4921e6a9c00fc671b45e7185fe42bdd7505cda7f8"
+    },
+    {
+        "Path":  "WitchFlow\\script.js",
+        "Size":  46235,
+        "Sha256":  "5ceb812ce62bfaa57180fb24fae071ce09d5673649e420993996a1bbf6bfb88f"
+    },
+    {
+        "Path":  "WitchQoL\\script.js",
+        "Size":  135301,
+        "Sha256":  "dcf14654b8bc1360f1e86ee097b295def49d3f19312daf805ed7c3127ce919a7"
+    }
+]

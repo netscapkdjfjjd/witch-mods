@@ -1,0 +1,55 @@
+﻿{
+  "auditedAt": "2026-12-27T14:20:46.559Z",
+  "snapshot": {
+    "path": "D:/360/witch-qol/research/startup-research.json",
+    "bytes": 48037364,
+    "sha256": "05a616bb27cf03ffe362e2b815f2c9e30419421db91d9e8cfb5356e8c4219804",
+    "modified": "2026-12-27T07:23:09.846Z",
+    "topLevelKeys": 4079,
+    "namespaces": {
+      "asset/json/config.json": 1,
+      "asset/json/scene": 88,
+      "asset/json/dialog": 21,
+      "asset/json/custom": 3368,
+      "asset/json/ui": 188,
+      "asset/json/server": 413
+    }
+  },
+  "currentResource": {
+    "path": "D:\\steam\\steamapps\\common\\魔女黏糊笔记\\asset\\json\\startup.json",
+    "bytes": 2506309,
+    "sha256": "00ca1b183230e0aee3a3875fdabe9b58a3932b373b253f42ecee83785deebf19",
+    "modified": "2026-12-27T04:58:09.860Z",
+    "decryptedByThisAudit": false
+  },
+  "looseInstalledAssets": {
+    "root": "D:/steam/steamapps/common/魔女黏糊笔记/asset/json",
+    "files": 595,
+    "plaintextJson": 594,
+    "namespaces": {
+      "asset/json/animation": 389,
+      "asset/json/avatar": 133,
+      "asset/json/scene": 4,
+      "asset/json/server": 4,
+      "asset/json/standAvatar": 64,
+      "asset/json/startup.json": 1
+    }
+  },
+  "directComparison": {
+    "overlapKeys": 0,
+    "valuesCompared": 0,
+    "reason": "Loose files are animation/avatar/scene/data and server/scene; snapshot keys are config/dialog/custom/ui and other server paths. No shared archive record can be independently compared."
+  },
+  "metadataConsistency": {
+    "snapshotRecordedAfterResourceModificationSeconds": 8700,
+    "hashTieToCurrentEncryptedResource": false
+  },
+  "embeddedConfig": {
+    "CREATED_GC_VERSION": 0.99091,
+    "RELEASE_TEMPLATE_GC_VERSION": 0.985,
+    "gameVersion": "0.09",
+    "gameProjectName": "魔女黏糊笔记",
+    "templateVersionID": 421,
+    "note": "These are project-template fields, not a verified vendor release semver."
+  }
+}

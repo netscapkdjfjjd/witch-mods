@@ -1,0 +1,11 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const p = path.join(root, 'src', 'ui.js');
+const lines = fs.readFileSync(p, 'utf8').split('\n');
+const css = fs.readFileSync(path.join(root, 'src', 'ui-native.css'), 'utf8');
+const i = lines.findIndex(x => x.startsWith('  var CSS = '));
+if (i < 0) throw new Error('CSS declaration not found');
+lines[i] = '  var CSS = ' + JSON.stringify(css) + ';';
+fs.writeFileSync(p, lines.join('\n'));
+console.log('embedded stylesheet at line', i + 1, 'characters', css.length);

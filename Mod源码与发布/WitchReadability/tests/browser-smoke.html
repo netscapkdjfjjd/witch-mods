@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WitchReadability card-zoom browser integration</title></head><body><pre id="log">RUNNING</pre>
+<script>window.WitchReadabilityNoAuto = true;</script>
+<script src="../src/witch-readability.js"></script>
+<script>
+(function () {
+  'use strict';
+  var results = [], failed = 0;
+  function ok(name, cond, detail) { results.push({ name: name, pass: !!cond, detail: cond ? undefined : String(detail || '') }); if (!cond) failed++; }
+  function eq(name, a, b) { ok(name, JSON.stringify(a) === JSON.stringify(b), JSON.stringify(a) + ' != ' + JSON.stringify(b)); }
+
+  function fakeNode(v, t) {
+    var ls = [];
+    return {
+      visible: v, alpha: 1, opacity: 1, text: t,
+      on: function (type, caller, fn) { ls.push({ type: type, caller: caller, fn: fn }); },
+      off: function (type, caller, fn) { ls = ls.filter(function (l) { return !(l.type === type && l.caller === caller && l.fn === fn); }); },
+      emit: function (type) { ls.filter(function (l) { return l.type === type; }).forEach(function (l) { l.fn.call(l.caller, {}); }); },
+      count: function () { return ls.length; }
+    };
+  }
+  function fakeCard(x, y, w, h) {
+    var n = fakeNode(true, '');
+    n.width = w; n.height = h;
+    n.localToGlobal = function (p) { return { x: p.x + x, y: p.y + y }; };
+    return n;
+  }
+
+  var mod = window.WitchReadability, I = mod._internals;
+  var ui = { stage: null, visible: true, alpha: 1, compsIDInfo: {} }, cards = [];
+  var snapCalls = 0, snapArgs = [], snapClip = [], disposed = 0;
+  var stage = {
+    width: 1920, height: 1080,
+    drawToCanvas: function (w, h, ox, oy) { snapCalls++; snapArgs.push([w, h, ox, oy]); snapClip.push(window.Laya && window.Laya.RenderState2D ? window.Laya.RenderState2D.worldClipRect.width : null); var c = document.createElement('canvas'); c.width = w; c.height = h; var cx = c.getContext('2d'); cx.fillStyle = '#334455'; cx.fillRect(0, 0, w, h); return { getCanvas: function () { return c; }, dispose: function () { disposed++; } }; }
+  };
+  ui.stage = stage;
+  window.Laya = { Point: function (x, y) { this.x = x; this.y = y; }, stage: stage };
+  var RECTS = [[600, 500, 207, 292], [850, 520, 210, 300], [1100, 500, 180, 260], [1229, 664, 172, 243], [0, 0, 100, 100], [1376, 166, 172, 243]];
+  I.slots.forEach(function (slot, i) {
+    var card = fakeCard(RECTS[i][0], RECTS[i][1], RECTS[i][2], RECTS[i][3]);
+    cards.push({ card: card, slot: i, maskNodes: [] });
+    var put = function (id, n) { ui.compsIDInfo[id] = n; };
+    put(slot.card, card);
+    put(slot.fields.name, fakeNode(true, ['样例名一', '样例名二', '样例名三', '样例主动一', '样例主动二', '样例敌牌'][i]));
+    put(slot.fields.description, fakeNode(true, ['恢复 4 点生命。获得 25% 护盾。', '造成 +3 点伤害，抽 1 张牌。', '样例三', '主动样例描述', '第二张主动样例描述', '敌方样例描述'][i]));
+    put(slot.fields.cost, fakeNode(true, String(i)));
+    put(slot.keywordBoxes.keyword1, fakeNode(true));
+    put(slot.keywordBoxes.keyword2, fakeNode(true));
+    put(slot.fields.keyword1, fakeNode(true, '样例关键词' + (i + 1)));
+    put(slot.fields.keyword2, fakeNode(true, ''));
+    slot.masks.forEach(function (id) { var m = fakeNode(false); put(id, m); cards[i].maskNodes.push(m); });
+  });
+  cards[0].cost = ui.compsIDInfo[I.slots[0].fields.cost];
+
+  function hosts() { return document.querySelectorAll('#witch-readability-layer'); }
+  var api = mod.install({ gameUI: ui, zoom: 2, top: 12, left: 20 });
+  var host = hosts()[0], view = host.shadowRoot, article = view.querySelector('.wr-zoom'), canvas = view.querySelector('canvas');
+  ok('install creates one isolated host and starts hidden', hosts().length === 1 && !!view && article.hidden);
+  ok('configured left and top are applied', article.style.left === '20px' && article.style.top === '12px');
+  eq('six cards x two reversible native hover listeners are attached', cards.map(function (c) { return c.card.count(); }), [2, 2, 2, 2, 2, 2]);
+  ok('layer cannot intercept pointer input', host.style.pointerEvents === 'none' && view.querySelector('style').textContent.indexOf('pointer-events:none') >= 0);
+
+  cards[0].card.emit('mouseover');
+  ok('hover alone (no key) shows the zoomed card', !article.hidden);
+  eq('stage snapshot requested once at design size', snapArgs, [[1920, 1080, 0, 0]]);
+  eq('crop canvas matches the slot card rectangle', [canvas.width, canvas.height], [207, 292]);
+  var expW = Math.round(207 * (window.innerWidth / 1920) * 2), expH = Math.round(292 * (window.innerWidth / 1920) * 2);
+  eq('display size follows innerWidth scale x zoom', [canvas.style.width, canvas.style.height], [expW + 'px', expH + 'px']);
+  eq('zoom canvas has no invented text', canvas.textContent, '');
+
+  api.refresh(); eq('unchanged refresh does not recapture', snapCalls, 1);
+  cards[0].cost.text = '99'; api.refresh();
+  eq('changed native field triggers recapture', snapCalls, 2);
+  cards[0].card.emit('mouseout');
+  ok('native mouseout hides zoom', article.hidden);
+  cards[0].card.emit('mouseover');
+  eq('re-entering a slot captures a fresh frame', snapCalls, 3);
+
+  // mask protection
+  cards[1].maskNodes[0].visible = true;
+  cards[1].card.emit('mouseover');
+  ok('visible mask blocks the zoom', article.hidden);
+  eq('blocked slot does not capture', snapCalls, 3);
+  cards[1].maskNodes[0].visible = false;
+  cards[1].card.emit('mouseover');
+  ok('after mask clears, re-hover shows the card', !article.hidden);
+  eq('second slot uses its own rectangle', [canvas.width, canvas.height], [210, 300]);
+
+  // active-skill cards and the enemy card
+  cards[5].card.emit('mouseover');
+  ok('enemy card hover shows zoom', !article.hidden);
+  eq('enemy card crops its own rectangle', [canvas.width, canvas.height], [172, 243]);
+  cards[5].maskNodes[0].visible = true;
+  cards[5].card.emit('mouseout'); cards[5].card.emit('mouseover');
+  ok('enemy blind cover blocks the zoom', article.hidden);
+  cards[5].maskNodes[0].visible = false;
+  cards[3].card.emit('mouseover');
+  ok('active card hover shows zoom', !article.hidden);
+  eq('active card crops its own rectangle', [canvas.width, canvas.height], [172, 243]);
+  cards[4].card.emit('mouseover');
+  ok('second active card hover shows zoom', !article.hidden && canvas.width === 100);
+
+  // capture failure isolation
+  var realDraw = stage.drawToCanvas;
+  stage.drawToCanvas = function () { throw new Error('capture failed fixture'); };
+  cards[2].card.emit('mouseover');
+  ok('capture error hides instead of throwing', article.hidden);
+  ok('capture error is recorded in diagnostics', String(api._debug().captureError).indexOf('capture failed fixture') >= 0);
+  stage.drawToCanvas = realDraw;
+  cards[1].card.emit('mouseover');
+  ok('another slot still works after a capture error', !article.hidden && canvas.width === 210);
+  cards[2].card.emit('mouseover');
+  eq('previously failing slot recaptures after recovery', canvas.width, 180);
+
+  // mousedown clears hover; blur clears; hidden window
+  window.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  ok('mouse press hides the zoom', article.hidden);
+  api.refresh();
+  ok('no ghost zoom after press without a new hover', article.hidden);
+  cards[2].card.emit('mouseover'); ok('hover after press works again', !article.hidden);
+  window.dispatchEvent(new Event('blur'));
+  ok('window blur hides the zoom', article.hidden);
+
+  // failed capture throttle and toggle
+  api.setEnabled(false); cards[0].card.emit('mouseover');
+  ok('disabled instance never shows', article.hidden && canvas.width === 180);
+  api.setEnabled(true); cards[0].card.emit('mouseover');
+  ok('re-enabled instance shows on next hover', !article.hidden && canvas.width === 207);
+
+  // uninstall
+  api.uninstall();
+  ok('uninstall removes host and listeners', hosts().length === 0 && cards.every(function (c) { return c.card.count() === 0; }));
+  cards[0].card.emit('mouseover');
+  ok('uninstalled instance ignores hover', hosts().length === 0);
+
+  // diagnostics + reinstall
+  var api2 = mod.install({ gameUI: ui });
+  var view2 = hosts()[0].shadowRoot, article2 = view2.querySelector('.wr-zoom'), canvas2 = view2.querySelector('canvas');
+  ok('reinstall works and records mode', mod.isInstalled() && api2._debug().zoom === 1.9 && api2._debug().left === '6vw' && api2._debug().top === '24vh' && mod.getDiagnostics().mode === 'card-zoom');
+  cards[0].card.emit('mouseover');
+  ok('default zoom shows after reinstall', !article2.hidden && article2.style.left === '6vw' && article2.style.top === '24vh');
+  // Real Laya stage: 1920x1080 design size scaled into a 1600x900 window.
+  cards[0].card.emit('mouseout');
+  stage.transform = { a: 0.8333333333333334, d: 0.8333333333333334, tx: 0, ty: 0 };
+  cards[0].card.emit('mouseover');
+  var autoF = (function () { var want = 1.9 * (window.innerWidth / 1920) / 0.8333333333333334 * 1.05; return want > 1 ? Math.min(want, 3, 4096 / 1600, Math.sqrt(6500000 / 1440000)) : 1; })();
+  eq('scaled stage asks for a snapshot at the auto density', snapArgs[snapArgs.length - 1], [Math.round(1600 * autoF), Math.round(900 * autoF), 0, 0]);
+  eq('scaled stage crops through the transform', [canvas2.width, canvas2.height], [Math.ceil(807 * 0.8333333333333334 * autoF) - Math.floor(600 * 0.8333333333333334 * autoF), Math.ceil(792 * 0.8333333333333334 * autoF) - Math.floor(500 * 0.8333333333333334 * autoF)]);
+  ok('stage transform is restored after capture', stage.transform.a === 0.8333333333333334 && stage.transform.d === 0.8333333333333334 && stage.transform.tx === 0);
+  api2.uninstall();
+  // Explicit captureScale 2: a 3200x1800 snapshot yields a 2x denser crop for the same CSS size.
+  window.Laya.RenderState2D = { worldClipRect: { x: 0, y: 0, width: 1600, height: 900 } };
+  var api3 = mod.install({ gameUI: ui, captureScale: 2 });
+  var view3 = hosts()[0].shadowRoot, canvas3 = view3.querySelector('canvas');
+  cards[0].card.emit('mouseout'); cards[0].card.emit('mouseover');
+  eq('captureScale 2 requests a 2x snapshot', snapArgs[snapArgs.length - 1], [3200, 1800, 0, 0]);
+  eq('worldClipRect is widened for the supersampled snapshot', snapClip[snapClip.length - 1], 3200);
+  ok('worldClipRect is restored after capture', window.Laya.RenderState2D.worldClipRect.width === 1600 && window.Laya.RenderState2D.worldClipRect.height === 900);
+  eq('captureScale 2 crop is twice as dense', [canvas3.width, canvas3.height], [345, 487]);
+  ok('captureScale is reported in diagnostics', Math.abs(mod.getDiagnostics().captureScale - 2) < 1e-9 && Math.abs(api3._debug().captureScale - 2) < 1e-9);
+  ok('stage transform is restored after 2x capture', stage.transform.a === 0.8333333333333334 && stage.transform.d === 0.8333333333333334);
+  api3.uninstall();
+  delete window.Laya.RenderState2D;
+  delete stage.transform;
+
+  var log = results.map(function (r) { return (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.pass ? '' : ' :: ' + r.detail); }).join('\n');
+  log += '\nRESULT ' + (results.length - failed) + '/' + results.length + (failed ? ' FAILED' : ' OK');
+  document.getElementById('log').textContent = log;
+  document.title = failed ? 'FAIL' : 'PASS';
+}());
+</script>
+</body></html>

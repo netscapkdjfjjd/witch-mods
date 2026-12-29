@@ -1,0 +1,66 @@
+[h1]WitchFlow — 魔女黏糊笔记 · 战斗加速与异步保存[/h1]
+[b]点牌更跟手，回合更顺，写盘不卡手。[/b]
+
+WitchFlow 是适用于《魔女黏糊笔记》1.14 的客户端本地性能优化 Mod。只调整战斗固定帧等待与存档写盘节奏，不改存档内容、随机数、伤害、骰子、费用、奖励或输入。
+
+[h2]功能[/h2]
+[list]
+[*][b]战斗等待加速[/b]：默认 4×（游戏原生设置菜单（「战斗加速」一行右侧）可关闭或选 2×/3×/4×/6×/8×）。只缩短战斗中公共事件 / 片段事件里 n ≥ 5 的固定帧等待；UI 事件脚本不加速，避免主动技等界面动画错位；1–4 帧轮询、毫秒等待、动画速度不改。
+[*][b]战斗内写盘合并[/b]：每回合至多 1 次真实写盘，只在新回合开始 / 发牌 / 玩家拿回操作权窗口启动；其他保存请求只合并，不再连续写盘。
+[*][b]战斗外异步保存[/b]：到达房间、离开房间进入地图选择、宝箱房等保存请求先异步确认，再由防抖合并 + 严格串行写盘，不再阻塞“走了”等操作。
+[*][b]可调可关[/b]：支持保存策略切换，可随时恢复原生保存行为。
+[/list]
+
+[h2]本机实测参考（旧版）[/h2]
+[list]
+[*]点牌 → 首条实际业务动作：约 5.46s → 2.63–2.82s；整段行动日志约 11.0s → 7.2–7.5s（v0.1.0，开启 WitchQoL，本机特定战斗）。
+[*]旧版战斗中每回合触发 3–4 次真实保存，约 3 秒内完成；每次后台约 0.9s。WitchQoL 0.2.2 每次保存完成会全量重校验备份，主线程冻结约 0.4–0.5s；关闭自动备份后同样窗口最大卡顿约 68ms。
+[*]v0.3 改为战斗中每回合最多 1 次真实写盘 + 异步/合并；战斗外异步合并。搭配 WitchQoL 0.2.3+ 的备份校验缓存（隔离基准热路径约 203ms → 42ms/次）进一步降低保存后卡顿。实机表现随机器、卡牌、事件与 Mod 组合而变化。
+[/list]
+
+[h2]安装[/h2]
+[list]
+[*]退出游戏，在创意工坊页面点击“订阅”。启动器通常会自动把 WitchFlow:on 加入 mod.txt；若没有请手动添加一行。
+[*]同时使用 WitchQoL 时，请在 mod.txt 中把 [b]WitchQoL 排在 WitchFlow 之前[/b]；不装 WitchQoL 也可单独使用。
+[*]重启游戏，标题栏显示“mod版本”即已启用。
+[/list]
+
+[h2]配置 / 诊断[/h2]
+[code]
+window.WitchFlowConfig = { speed: 4, saveMode: 'async' }; // 'async'(默认) | 'room' | 'deal' | 'native'
+WitchFlow.setSpeed(4);           // 1–8
+WitchFlow.setSaveMode('async');
+WitchFlow.getDiagnostics();      // 查看 asyncSave / stats
+WitchFlow.setSaveMode('native'); // 恢复原生保存行为
+[/code]
+常用诊断：WitchFlow.getDiagnostics().asyncSave 的 mode、battleRequests、battleRealStarted、suppressedBattle、realCompleted、realFailed、coalesced、pending、lastBattleSavedRound。
+
+[h2]风险与限制（请阅读）[/h2]
+[list]
+[*][b]实验版[/b]：被拦截的保存请求会提前向游戏脚本返回成功，真实保存随后在后台串行执行。崩溃、断电、强杀或关闭过快可能丢失最新未落盘进度；请先备份 savedata，重要进度等保存完成后再正常退出。
+[*]战斗内每回合最多一次真实写盘：若在回合中途强退且尚未进入下一回合 / 战斗结束，本回合尾部改动可能未落盘。
+[*]仅针对本机游戏 1.14 环境开发与测试；游戏更新后可能需要适配；未做全卡牌 / 全敌人长时压力与断电恢复回归。
+[*]与其他改写 saveGlobalData 或加载顺序的 Mod 组合前请备份存档；异常时取消订阅 / 移除 WitchFlow:on 并重启，或调用 WitchFlow.setSaveMode('native') / setAsyncSave(false)。
+[*]非官方 Mod，与游戏作者无关；不包含游戏本体、存档或其他 Mod。
+[/list]
+
+[h2]English[/h2]
+[b]WitchFlow — Battle Pacing & Asynchronous Save Coalescing[/b]
+Client-side performance mod for 魔女黏糊笔记 v1.14.
+[list]
+[*]Battle pacing: default 4× (1–8×). Only fixed frame waits of n ≥ 5 in battle UI / common / fragment events are shortened. Polling waits, millisecond waits, animation speed, damage, dice, costs, rewards and RNG are untouched.
+[*]Saves: at most ONE real disk save per battle turn, at turn transition/new-turn windows; other requests are merged. Outside battle (room arrival, leaving a room to map selection, chest room, etc.) requests are acknowledged asynchronously and coalesced; real saves are serial (one in flight + one trailing save).
+[*]Use WitchQoL 0.2.3+ before WitchFlow in mod.txt for the backup-validation cache; WitchFlow also works alone.
+[/list]
+[b]Risks:[/b] Experimental. Game callbacks may return before the real save reaches disk; crash/power loss/force quit can lose the latest unsaved progress. Back up savedata. Tested only on game v1.14, no full long-session regression. Disable with WitchFlow.setSaveMode('native') / setAsyncSave(false), or unsubscribe and restart. Unofficial mod, not affiliated with the game's author.
+
+[h2]日本語[/h2]
+[b]WitchFlow — 戦闘テンポ改善＆非同期セーブ最適化[/b]
+『魔女黏糊笔记』v1.14 向けのクライアント側パフォーマンス Mod です。戦闘内の固定フレーム待機を短縮（既定 4 倍、1～8 倍可調）。戦闘中の実セーブは 1 ターン最大 1 回（新ターン開始ウィンドウ）、他のセーブ要求は統合。戦闘外も非同期で統合し、実セーブは直列実行します。WitchQoL 0.2.3+ と併用する場合は mod.txt で WitchQoL を先に配置してください。実験版のため、クラッシュ・停電・強制終了で最新の未保存進行が失われる可能性があります。savedata をバックアップし、異常時は WitchFlow.setSaveMode('native') で無効化してください。
+
+[h2]繁體中文[/h2]
+[b]WitchFlow — 戰鬥加速與非同步存檔[/b]
+適用於《魔女黏糊筆記》1.14 的效能最佳化 Mod。戰鬥內固定幀等待縮短（預設 4 倍（遊戲原生設定選單（戰鬥加速一行右側）可關閉或選 2/3/4/6/8 倍））；戰鬥內每回合最多 1 次真實寫盤（新回合開始／發牌／操作權窗口），其他存檔請求合併。戰鬥外（房間到達、離開房間進入地圖選擇、寶箱房等）以非同步確認並合併寫盤，真實寫盤嚴格串行。搭配 WitchQoL 0.2.3+ 時，請在 mod.txt 中把 WitchQoL 排在 WitchFlow 之前。實驗版：提前回呼可能因崩潰／斷電／強制結束而遺失最新未寫入進度，請先備份 savedata；異常時可用 WitchFlow.setSaveMode('native') 關閉。
+
+[h2]版本[/h2]
+v0.3.0-exp.3 — 2026-12-28 · 非官方作品，與遊戲作者無關。

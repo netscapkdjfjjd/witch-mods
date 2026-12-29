@@ -1,0 +1,2 @@
+const fs=require('fs'); const p='D:/steam/steamapps/common/魔女黏糊笔记/asset/json/startup.json'; const raw=fs.readFileSync(p,'utf8'); console.log('head',raw.slice(0,400)); let j; try{j=JSON.parse(raw.replace(/^\uFEFF/,''))}catch(e){console.log(e.message);process.exit()}
+console.log('keys',Object.keys(j).slice(0,30)); for(const [k,v] of Object.entries(j)){console.log(k,typeof v,typeof v==='string'?v.length:Array.isArray(v)?v.length:Object.keys(v||{}).slice(0,10));}

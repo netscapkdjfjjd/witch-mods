@@ -1,0 +1,44 @@
+[h1]WitchReadability v0.3.5 — 魔女黏糊笔记 · 战斗卡牌悬停放大[/h1]
+[b]鼠标停在卡牌上，整张卡牌放大到屏幕左侧：字大、清晰、不挡骰点。[/b]
+
+WitchReadability 是适用于《魔女黏糊笔记》1.14 的客户端本地可读性 Mod。它不修改游戏数据、不改写规则文本、不联网、不写存档；只把当前画面里的卡牌重新渲染一份更大的副本，让你看清牌名、费用和效果文字。
+
+[h2]功能[/h2]
+[list]
+[*][b]悬停整卡放大[/b]：鼠标移到卡牌上即显示放大的整张卡牌（默认约 1.9×），移开立即收起，不需要按键。
+[*][b]六个槽位都支持[/b]：三张常规手牌、两张主动牌（主动1/主动2）、敌方卡牌。
+[*][b]不挡点数[/b]：放大件固定在屏幕左侧（角色立绘上方），不覆盖顶部回合、中央 MIN/MAX 骰点、右侧敌方血量/骰子与底部血条/骰子/金币。
+[*][b]2× 高清快照[/b]：以约 2 倍分辨率重新渲染舞台后裁剪，文字是重新栅格化的高清字形，而不是把 11px 位图直接拉大。
+[*][b]悬停我方牌时显示敌方最终点数（v0.3.5 新增）[/b]：鼠标悬停在自己的手牌（卡牌1/2/3）或主动牌（主动1/主动2）上时，在敌方卡牌上方显示「敌方最终点数」（经过加成后的最终点数，取战斗变量 11）；若原始骰（68）不同，同时附带原始值与差值。移开即隐藏。
+[*][b]只读、可卸载[/b]：只读原生节点字段；出错不向游戏抛异常；卸载即移除全部宿主与监听。
+[/list]
+
+[h2]安装[/h2]
+[list]
+[*]退出游戏，在创意工坊页面点击“订阅”。启动器通常会自动把 WitchReadability:on 加入 mod.txt；若没有请手动添加一行（放在最前或靠前均可）。
+[*]重启游戏，标题栏显示“mod版本”即已启用。
+[*]不修改其他 Mod 文件；可与其他 Mod 共存。
+[/list]
+
+[h2]配置 / 诊断[/h2]
+[code]
+// 加载前设置（可选）：
+window.WitchReadabilityConfig = { zoom: 1.9, left: '6vw', top: '24vh', captureScale: 0 };
+WitchReadability.getDiagnostics(); // version / bound / hovered / captureScale / lastCaptureMs / captureError / runtimeError
+WitchReadability.uninstall();      // 移除浮层与监听
+[/code]
+captureScale：0 = 自动（约 2×）；1 = 关闭超采样（更快但较糊）；1–3 = 固定倍率。zoom 限制 1–4。
+
+[h2]已知限制[/h2]
+[list]
+[*]仅支持 UI22 的 6 张卡牌（三手牌、两主动、敌方卡牌）；图鉴、牌组浏览与其他界面不适用。
+[*]放大件会覆盖一部分角色立绘（不覆盖数值/骰点等关键信息）。
+[*]2× 快照每次悬停约需 50–150ms 渲染；若体感偏慢可设 captureScale: 1.5。
+[*]在 1600×900 窗口实测；其他分辨率/带黑边窗口未充分验证。
+[*]诅咒/千目遮罩可见时不显示放大件（fail-closed）。
+[*]非官方 Mod，与游戏作者无关；不包含游戏本体、存档或其他 Mod。
+[/list]
+
+[h2]English[/h2]
+[b]WitchReadability — hover a battle card to enlarge the whole card[/b]
+Client-side readability mod for 魔女黏糊笔记 v1.14. Hover any hand card, active card or the enemy card to show a magnified copy (~1.9×) on the left side of the screen, without covering the dice values, turn counter or HP bars. Snapshots are re-rendered at ~2× resolution so text stays crisp. Hover-only, read-only, no network, no save writes; hidden cards (curse/blind covers) are never shown. v0.3.5: hovering one of your own hand or active cards also shows the enemy's final (buffed) dice value above the enemy card, plus the raw roll when different.

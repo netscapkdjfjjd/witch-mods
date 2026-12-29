@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WitchReadability auto-mount smoke</title></head><body><pre id="log">RUNNING</pre>
+<script>window.WitchReadabilityConfig = { zoom: 1.8, top: '10px' };</script>
+<script src="../src/witch-readability.js"></script>
+<script>
+(function () {
+  'use strict';
+  var results = [], failed = 0;
+  function ok(name, cond, detail) { results.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' :: ' + String(detail || ''))); if (!cond) failed++; }
+  function fakeNode(v, t) {
+    var ls = [];
+    return { visible: v, alpha: 1, opacity: 1, text: t,
+      on: function (type, caller, fn) { ls.push({ type: type, caller: caller, fn: fn }); },
+      off: function (type, caller, fn) { ls = ls.filter(function (l) { return !(l.type === type && l.caller === caller && l.fn === fn); }); },
+      emit: function (type) { ls.filter(function (l) { return l.type === type; }).forEach(function (l) { l.fn.call(l.caller, {}); }); },
+      count: function () { return ls.length; } };
+  }
+  var mod = window.WitchReadability, I = mod._internals;
+  var stage, ui, cards = [], snapCalls = 0;
+  function setup() {
+    window.Laya = { Point: function (x, y) { this.x = x; this.y = y; } };
+    stage = window.Laya.stage = { width: 800, height: 600, drawToCanvas: function () { snapCalls++; var c = document.createElement('canvas'); c.width = 800; c.height = 600; return { getCanvas: function () { return c; }, dispose: function () {} }; } };
+    ui = { stage: stage, visible: true, alpha: 1, compsIDInfo: {} };
+    I.slots.forEach(function (slot, i) {
+      var card = fakeNode(true, ''); card.width = 100; card.height = 140;
+      card.localToGlobal = function (p) { return { x: p.x + 100 + i * 150, y: p.y + 400 }; };
+      cards.push(card);
+      var put = function (id, n) { ui.compsIDInfo[id] = n; };
+      put(slot.card, card);
+      put(slot.fields.name, fakeNode(true, ['自动一', '自动二', '自动三'][i]));
+      put(slot.fields.description, fakeNode(true, '样例描述 ' + i));
+      put(slot.fields.cost, fakeNode(true, String(i)));
+      put(slot.keywordBoxes.keyword1, fakeNode(false)); put(slot.keywordBoxes.keyword2, fakeNode(false));
+      put(slot.fields.keyword1, fakeNode(false, '')); put(slot.fields.keyword2, fakeNode(false, ''));
+      slot.masks.forEach(function (id) { put(id, fakeNode(false)); });
+    });
+    window.GameUI = { get: function (id) { return id === 22 ? ui : null; } };
+  }
+  setTimeout(function () {
+    var host = document.querySelector('#witch-readability-layer');
+    ok('script tag auto-installs a single host', mod.isInstalled() && document.querySelectorAll('#witch-readability-layer').length === 1 && !!host);
+    var view = host && host.shadowRoot, article = view && view.querySelector('.wr-zoom'), canvas = view && view.querySelector('canvas');
+    ok('auto-installed layer starts hidden', !!article && article.hidden);
+    ok('configured top is applied', !!article && article.style.top === '10px');
+    setup();
+    ok('no capture happens before any hover', snapCalls === 0);
+    var started = Date.now(), done = false;
+    (function waitBound() {
+      if (!done && mod.getDiagnostics().bound) {
+        done = true;
+        cards[0].emit('mouseover');
+        ok('auto-installed layer shows on hover without any key', !article.hidden);
+        ok('crop matches the fake card size', canvas.width === 100 && canvas.height === 140);
+        ok('configured zoom 1.8 is applied', canvas.style.width === Math.round(100 * (window.innerWidth / 800) * 1.8) + 'px');
+        ok('one snapshot call was made', snapCalls === 1);
+        cards[0].emit('mouseout');
+        ok('mouseout hides again', article.hidden);
+        mod.uninstall();
+        ok('auto instance fully uninstalls', !mod.isInstalled() && document.querySelectorAll('#witch-readability-layer').length === 0 && cards[0].count() === 0);
+        finish();
+      } else if (Date.now() - started > 3000) { done = true; ok('poll bound the late GameUI mock', false, 'never bound'); finish(); }
+      else window.setTimeout(waitBound, 30);
+    }());
+  }, 80);
+  function finish() {
+    var log = results.join('\n') + '\nRESULT ' + (results.length - failed) + '/' + results.length + (failed ? ' FAILED' : ' OK');
+    document.getElementById('log').textContent = log;
+    document.title = failed ? 'FAIL' : 'PASS';
+  }
+}());
+</script>
+</body></html>

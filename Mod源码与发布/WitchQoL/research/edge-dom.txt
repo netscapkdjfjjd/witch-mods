@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WitchQoL · UI 预览</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 22% 20%,#352448 0,transparent 42%),radial-gradient(circle at 86% 82%,#28304e 0,transparent 44%),linear-gradient(145deg,#17131f,#20192c 58%,#121725);font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#eadff2}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:.32;pointer-events:none}
+.ring{width:300px;height:300px;border:1px solid #d996d5;border-radius:50%;box-shadow:0 0 0 34px rgba(222,150,210,.08),0 0 0 92px rgba(164,151,232,.04)}
+.caption{position:fixed;left:32px;top:32px;max-width:145px;pointer-events:none;user-select:none}
+.caption b{display:block;font-size:13px;letter-spacing:2px;color:#f7d9ed;margin-bottom:9px}.caption span{display:block;font-size:12px;line-height:1.8;color:#baaec8}
+.caption code{display:inline-block;margin-top:15px;padding:3px 8px;border:1px solid rgba(255,193,226,.22);border-radius:5px;color:#dfb0d3;font:11px Consolas,monospace;letter-spacing:1px}
+</style></head><body>
+<div class="stage"><div class="ring"></div></div>
+<div class="caption"><b>WitchQoL</b><span>界面预览<br>非游戏实机截图<br>展示数据为模拟样本</span><code>F8 / UI v0.1.0</code></div>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.WitchQoLUi = factory();
+}(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+  var CSS = ".wq-root{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483600;color:#f8effb;font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',system-ui,sans-serif;font-size:13px;font-weight:400;line-height:1.5;text-align:left;-webkit-font-smoothing:antialiased;user-select:none}\n.wq-root *{box-sizing:border-box}\n.wq-root button{font-family:inherit;margin:0;text-transform:none}\n.wq-toggle{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 11px;border-radius:18px;border:1px solid rgba(255,174,217,.48);background:linear-gradient(135deg,rgba(92,46,119,.96),rgba(37,25,58,.97));box-shadow:0 6px 22px rgba(8,3,15,.48),inset 0 1px 0 rgba(255,255,255,.14);color:#ffeaf6;cursor:pointer;font-size:12px;font-weight:700;line-height:1;letter-spacing:.35px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}\n.wq-toggle:hover{transform:translateY(-1px);border-color:rgba(255,170,215,.9);box-shadow:0 8px 25px rgba(8,3,15,.55),0 0 16px rgba(231,117,186,.18)}\n.wq-toggle:active{transform:translateY(0)}\n.wq-toggle.is-open{border-color:#ffa5d1;background:linear-gradient(135deg,#8b478e,#4e357e)}\n.wq-toggle-mark{color:#ffadd6;font-size:13px;line-height:1;text-shadow:0 0 8px rgba(255,138,202,.55)}\n.wq-toggle-badge{display:none;height:18px;align-items:center;padding:0 5px;border-radius:6px;font-size:10px;line-height:18px;color:#35132e;background:#ffadd4}\n.wq-toggle.is-hot .wq-toggle-badge{display:inline-flex}\n.wq-root button:focus-visible{outline:2px solid #ffd1eb;outline-offset:2px}\n.wq-panel{position:fixed;right:16px;bottom:60px;width:372px;max-width:calc(100vw - 32px);max-height:calc(100vh - 82px);display:none;flex-direction:column;overflow:hidden;background:linear-gradient(170deg,rgba(38,25,55,.988) 0%,rgba(25,17,38,.99) 62%,rgba(21,14,33,.992) 100%);border:1px solid rgba(244,174,216,.28);border-radius:18px;box-shadow:0 26px 70px rgba(4,1,10,.66),0 0 0 1px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.075);animation:wq-in .16s ease-out}\n.wq-head{position:relative;display:flex;align-items:center;gap:10px;padding:16px 16px 12px;flex:none}\n.wq-head:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:1px;background:linear-gradient(90deg,rgba(255,151,208,.42),rgba(187,151,255,.18),rgba(255,255,255,0))}\n.wq-sigil{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:11px;color:#fff1fa;font-size:18px;line-height:1;background:linear-gradient(140deg,#c259a0,#7751be);box-shadow:0 5px 15px rgba(155,71,156,.30),inset 0 1px 0 rgba(255,255,255,.24)}\n.wq-titlewrap{min-width:0;flex:1}\n.wq-title{margin:0;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:.25px;color:#fff1fa}\n.wq-sub{margin-top:3px;color:#bda9ca;font-size:11px;line-height:1.35;letter-spacing:.2px;white-space:nowrap}\n.wq-close{flex:none;width:29px;height:29px;border-radius:9px;border:1px solid transparent;background:transparent;color:#c9b5d6;font-size:20px;font-weight:400;line-height:25px;cursor:pointer;padding:0;transition:background .14s,color .14s}\n.wq-close:hover{background:rgba(255,255,255,.075);color:#fff0f8}\n.wq-body{display:flex;flex-direction:column;gap:11px;padding:12px 16px 15px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(220,152,200,.38) transparent;overscroll-behavior:contain}\n.wq-body::-webkit-scrollbar{width:6px}.wq-body::-webkit-scrollbar-thumb{background:rgba(220,152,200,.34);border-radius:6px}.wq-body::-webkit-scrollbar-track{background:transparent}\n.wq-note{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid rgba(196,168,255,.22);background:rgba(164,131,242,.085);border-radius:11px;font-size:11.5px;line-height:1.6;color:#e8dcff}\n.wq-note-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;font-size:10px;font-weight:700;line-height:1;background:rgba(202,178,255,.17);color:#d8c8ff}\n.wq-note strong{display:block;font-size:12px;font-weight:700;color:#f6edff;margin-bottom:1px;letter-spacing:.15px}\n.wq-note span.wq-note-copy{min-width:0;overflow-wrap:anywhere}\n.wq-note.is-success{border-color:rgba(114,219,192,.24);background:rgba(78,193,166,.09);color:#ccefe5}\n.wq-note.is-success .wq-note-icon{background:rgba(125,224,195,.16);color:#99eed7}\n.wq-note.is-error{border-color:rgba(255,139,163,.27);background:rgba(220,80,118,.105);color:#ffdce3}\n.wq-note.is-error .wq-note-icon{background:rgba(255,145,170,.17);color:#ffb4c3}\n.wq-note.is-warn{border-color:rgba(255,203,126,.23);background:rgba(236,170,84,.085);color:#ffe6c2}\n.wq-note.is-warn .wq-note-icon{background:rgba(255,204,132,.15);color:#ffd294}\n.wq-pending-actions{display:flex;justify-content:flex-end;margin-top:7px}\n.wq-linkbtn{appearance:none;background:transparent;border:0;border-radius:6px;color:#d1bbff;cursor:pointer;font-size:11px;font-weight:600;padding:3px 6px;line-height:1.5}\n.wq-linkbtn:hover{color:#f2e7ff;background:rgba(255,255,255,.075)}\n.wq-linkbtn.is-danger{color:#ffc0ce}.wq-linkbtn.is-danger:hover{color:#fff0f3;background:rgba(255,134,158,.12)}\n.wq-section{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 12px 11px;border:1px solid rgba(255,255,255,.075);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.047),rgba(255,255,255,.020));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}\n.wq-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.wq-kicker{font-size:9px;line-height:1.2;font-weight:700;letter-spacing:1.7px;color:#e899c9;margin-bottom:3px}\n.wq-section h3{margin:0;font-size:14px;line-height:1.3;font-weight:700;color:#fff3fa;letter-spacing:.2px}\n.wq-now{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:12px;border:1px solid rgba(118,219,195,.17);background:rgba(94,197,175,.075);color:#a9e6d7;font-size:10px;line-height:1.4;font-weight:600}\n.wq-now.is-boost{border-color:rgba(255,152,205,.24);background:rgba(255,130,195,.09);color:#ffc3e1}\n.wq-now-dot{width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;display:inline-block}\n.wq-speeds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}\n.wq-choice{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:8px 2px 7px;border-radius:11px;border:1px solid rgba(255,255,255,.085);background:rgba(9,5,17,.31);color:#cdbbd9;cursor:pointer;transition:border-color .14s,background .14s,color .14s,transform .14s}\n.wq-choice:hover{border-color:rgba(255,161,212,.38);background:rgba(255,152,205,.07);color:#ffe9f6}\n.wq-choice:active{transform:scale(.975)}\n.wq-choice b{font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.15px;font-variant-numeric:tabular-nums}\n.wq-choice small{font-size:10px;line-height:1.3;opacity:.78;letter-spacing:.35px}\n.wq-choice.is-selected{border-color:rgba(255,164,214,.77);background:linear-gradient(145deg,rgba(174,72,140,.46),rgba(104,74,172,.44));color:#fff7fc;box-shadow:0 3px 12px rgba(139,68,150,.17),inset 0 1px 0 rgba(255,255,255,.13)}\n.wq-hint{margin:0;color:#b9a7c6;font-size:11px;line-height:1.67;letter-spacing:.1px}\n.wq-auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.055);background:rgba(10,6,19,.29);border-radius:11px}\n.wq-auto-copy{min-width:0;flex:1}\n.wq-auto-copy strong{display:block;font-size:12.5px;line-height:1.45;font-weight:700;color:#f8eaf7;letter-spacing:.1px}\n.wq-auto-status{display:flex;align-items:center;gap:5px;margin-top:2px;color:#b4a1c3;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}\n.wq-dot{display:inline-block;flex:none;width:5px;height:5px;border-radius:50%;background:#9f8caf}\n.wq-auto-status.is-ok{color:#a6dfd2}.wq-auto-status.is-ok .wq-dot{background:#82dcc5;box-shadow:0 0 5px rgba(130,220,197,.55)}\n.wq-auto-status.is-work{color:#ffd2a5}.wq-auto-status.is-work .wq-dot{background:#ffc487;box-shadow:0 0 5px rgba(255,196,135,.45)}\n.wq-auto-status.is-error{color:#ffb7c6}.wq-auto-status.is-error .wq-dot{background:#ff8fa8}\n.wq-switch{position:relative;flex:none;width:38px;height:22px;padding:0;border:1px solid rgba(255,255,255,.10);border-radius:11px;background:rgba(255,255,255,.105);cursor:pointer;transition:background .16s,border-color .16s}\n.wq-switch-knob{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#e9dcec;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .16s ease,background .16s}\n.wq-switch[aria-checked='true']{background:linear-gradient(120deg,#c95b9e,#8663d9);border-color:rgba(255,211,236,.36)}\n.wq-switch[aria-checked='true'] .wq-switch-knob{transform:translateX(16px);background:#fff8fc}\n.wq-retention{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.wq-retention-label{font-size:11px;color:#c7b4d4;line-height:1.5}\n.wq-keep-group{display:inline-flex;padding:2px;gap:2px;border:1px solid rgba(255,255,255,.075);border-radius:9px;background:rgba(9,5,17,.27)}\n.wq-keep{appearance:none;border:1px solid transparent;background:transparent;border-radius:6px;color:#bca9cc;cursor:pointer;font-size:10.5px;font-weight:600;line-height:1.4;padding:3px 8px;transition:background .13s,color .13s}\n.wq-keep:hover{color:#ffe5f3;background:rgba(255,255,255,.055)}\n.wq-keep.is-selected{color:#fff0f9;background:rgba(214,112,172,.25);border-color:rgba(255,166,214,.24)}\n.wq-actions{display:flex;align-items:center;gap:8px;margin-top:1px}\n.wq-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);color:#dbcde6;cursor:pointer;font-size:11.5px;font-weight:600;line-height:1;letter-spacing:.15px;transition:filter .14s,background .14s,border-color .14s,transform .12s}\n.wq-btn:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.19)}\n.wq-btn:active{transform:translateY(1px)}\n.wq-btn.is-primary{flex:1;border-color:rgba(255,221,243,.33);color:#2c1431;font-weight:700;background:linear-gradient(120deg,#ffa1d0,#d4b4ff);box-shadow:0 4px 14px rgba(227,114,183,.16),inset 0 1px 0 rgba(255,255,255,.33)}\n.wq-btn.is-primary:hover{filter:brightness(1.07);background:linear-gradient(120deg,#ffa1d0,#d4b4ff)}\n.wq-btn.is-danger{border-color:rgba(255,190,202,.28);color:#34101e;font-weight:700;background:linear-gradient(120deg,#ffa8be,#ff8bae);box-shadow:0 3px 11px rgba(205,65,103,.15)}\n.wq-btn.is-danger:hover{filter:brightness(1.06);background:linear-gradient(120deg,#ffa8be,#ff8bae)}\n.wq-btn:disabled{opacity:.43;cursor:not-allowed;filter:none;transform:none}\n.wq-snap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}\n.wq-snap-head h4{margin:0;font-size:11.5px;line-height:1.5;font-weight:700;color:#eee0f7;letter-spacing:.25px}\n.wq-count{display:inline-block;margin-left:5px;min-width:16px;text-align:center;padding:0 4px;border-radius:6px;background:rgba(255,255,255,.07);color:#c9b7d7;font-size:9.5px;line-height:15px;font-weight:600;vertical-align:1px}\n.wq-snap-list{display:flex;flex-direction:column;gap:6px}\n.wq-snap{border:1px solid rgba(255,255,255,.065);background:rgba(10,6,19,.34);border-radius:11px;padding:9px 10px;transition:border-color .14s,background .14s}\n.wq-snap:hover{border-color:rgba(243,173,216,.18);background:rgba(12,7,22,.52)}\n.wq-snap.is-confirming{border-color:rgba(255,145,177,.37);background:rgba(30,15,32,.58)}\n.wq-snap.is-invalid{border-color:rgba(255,139,163,.20);background:rgba(104,28,48,.13)}\n.wq-snap-top{display:flex;align-items:center;gap:7px;min-width:0}\n.wq-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;height:19px;padding:0 6px;border:1px solid rgba(207,180,255,.18);border-radius:6px;background:rgba(171,138,247,.11);color:#d7c3ff;font-size:9.5px;font-weight:700;letter-spacing:.4px;line-height:1}\n.wq-badge.is-manual{border-color:rgba(255,186,132,.21);background:rgba(247,162,110,.105);color:#ffd0a8}\n.wq-badge.is-pre{border-color:rgba(117,222,193,.20);background:rgba(92,201,171,.105);color:#a9ead9}\n.wq-badge.is-bad{border-color:rgba(255,143,168,.24);background:rgba(232,98,132,.12);color:#ffb8c8}\n.wq-snap-time{font-size:11.5px;line-height:1.45;color:#f3e8f9;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}\n.wq-snap-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:5px}\n.wq-snap-meta{min-width:0;color:#a996b9;font-size:10.5px;line-height:1.6;overflow:hidden}\n.wq-snap-files{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:205px}\n.wq-snap-size{display:block;color:#917f9f;font-size:9.5px;margin-top:1px;letter-spacing:.1px}\n.wq-restore{appearance:none;flex:none;white-space:nowrap;border:1px solid rgba(255,151,206,.26);border-radius:8px;background:rgba(255,135,195,.066);color:#ffc6e4;cursor:pointer;font-size:10.5px;font-weight:600;line-height:1.5;padding:4px 8px;transition:background .14s,border-color .14s}\n.wq-restore:hover{background:rgba(255,135,195,.14);border-color:rgba(255,174,216,.48);color:#ffe7f5}\n.wq-restore:disabled{opacity:.4;cursor:not-allowed;background:transparent;border-color:rgba(255,255,255,.10);color:#bdaac8}\n.wq-snap-error{margin-top:5px;color:#ffafc0;font-size:10.5px;line-height:1.55;overflow-wrap:anywhere}\n.wq-confirm{margin-top:8px;padding:9px 9px 8px;border:1px solid rgba(255,144,172,.22);border-radius:9px;background:rgba(255,124,157,.062);color:#ffdce4;font-size:10.5px;line-height:1.65}\n.wq-confirm strong{display:block;color:#ffeaf0;font-weight:700;font-size:11px;margin-bottom:2px}\n.wq-confirm-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:8px}\n.wq-confirm-actions .wq-btn{height:27px;padding:0 10px;font-size:10.5px;border-radius:7px}\n.wq-confirm-actions .wq-btn.is-danger{flex:none}\n.wq-confirm-actions .wq-linkbtn{padding:4px 7px}\n.wq-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:17px 12px 16px;border:1px dashed rgba(255,255,255,.115);border-radius:11px;color:#a995b8;font-size:11px;line-height:1.65;text-align:center}\n.wq-empty-mark{font-size:17px;line-height:1.3;color:#d1a4d1;opacity:.8}\n.wq-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 2px 0;color:#8f7d9e;font-size:9.5px;line-height:1.5;letter-spacing:.25px}\n.wq-foot b{font-weight:500;color:#aa96b9}\n@keyframes wq-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}\n@media (prefers-reduced-motion:reduce){.wq-panel{animation:none}.wq-root *{transition:none!important}}";
+  var KIND_LABEL = { auto: '自动快照', manual: '手动快照', 'pre-restore': '恢复前保全' };
+  var SPEED_LABELS = { '1': '原速', '1.5': '轻快', '2': '明快', '3': '极速' };
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function formatDate(d) {
+    if (!d || isNaN(d.getTime())) return '时间未知';
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function createUI(ctx) {
+    var env = ctx.env, doc = env.document, state = ctx.state;
+    var host = null, styleEl = null, panel = null, toggle = null, badge = null, destroyed = false;
+    var stopEvents = ['click', 'dblclick', 'mousedown', 'mouseup', 'mousemove', 'pointerdown', 'pointermove', 'pointerup', 'wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'contextmenu'];
+    function el(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; }
+    function add(parent, tag, cls, text) { var n = el(tag, cls, text); parent.appendChild(n); return n; }
+    function on(node, event, fn) { node.addEventListener(event, function (e) { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); fn(e); }); }
+    function button(parent, cls, text, label) { var b = add(parent, 'button', cls, text); b.type = 'button'; if (label) { b.title = label; b.setAttribute('aria-label', label); } return b; }
+    function stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+    function notice(type, title, text, role) {
+      var cls = 'wq-note'; var glyph = 'i';
+      if (type === 'success') { cls += ' is-success'; glyph = '✓'; } else if (type === 'error') { cls += ' is-error'; glyph = '!'; } else if (type === 'warn' || type === 'warning') { cls += ' is-warn'; glyph = '!'; }
+      var n = el('div', cls); if (role) n.setAttribute('role', role);
+      add(n, 'span', 'wq-note-icon', glyph);
+      var copy = add(n, 'span', 'wq-note-copy');
+      if (title) add(copy, 'strong', '', title);
+      add(copy, 'span', '', text);
+      return n;
+    }
+    function snapshotLabel(id) {
+      for (var i = 0; i < state.backups.length; i++) { var b = state.backups[i]; if (b.valid && b.id === id) return formatDate(ctx.isoToLocal(b.manifest.createdAt)); }
+      return '所选快照';
+    }
+    function autoDisplay() {
+      var s = state.settings, r = state.monitorStatus || { status: 'idle' };
+      if (!s.autoBackup) return { text: '已停用 · 已有快照仍会保留', tone: '' };
+      switch (r.status) {
+        case 'saving': return { text: '检测到存档写入，稍后备份', tone: 'is-work' };
+        case 'empty': return { text: '暂无存档；进入游戏并保存后可备份', tone: '' };
+        case 'stabilizing': return { text: '等待新进度写入稳定…', tone: 'is-work' };
+        case 'unchanged': return { text: '当前进度已有自动快照', tone: 'is-ok' };
+        case 'created': return { text: '刚刚保存了新的自动快照', tone: 'is-ok' };
+        case 'waiting': return { text: '存档正忙，稍后自动重试', tone: 'is-work' };
+        case 'error': return { text: '自动备份失败：' + (r.message || '未知错误'), tone: 'is-error' };
+        case 'idle': return { text: '待命中，将检查当前进度', tone: '' };
+        default: return { text: '等待检查存档', tone: '' };
+      }
+    }
+    function renderHeader() {
+      var h = add(panel, 'div', 'wq-head');
+      add(h, 'div', 'wq-sigil', '✦');
+      var tw = add(h, 'div', 'wq-titlewrap');
+      add(tw, 'h2', 'wq-title', 'WitchQoL');
+      add(tw, 'div', 'wq-sub', '魔女黏糊笔记 · 体验优化  v' + ctx.version);
+      var close = button(h, 'wq-close', '×', '关闭设置面板 (Esc)'); close.setAttribute('aria-label', '关闭设置面板');
+      on(close, 'click', function () { state.open = false; render(); });
+    }
+    function renderNotices(body) {
+      var boot = state.bootInfo || ctx.bootInfo;
+      if (boot && boot.status === 'restored') {
+        var count = (boot.restoredFiles || []).length;
+        var extra = ''; if ((boot.quarantined && boot.quarantined.length) || (boot.superseded && boot.superseded.length)) extra = ' 原进度、未完成的写入文件及不在快照中的存档已一并保留。';
+        body.appendChild(notice('success', '本次启动已恢复快照', '已回到 ' + snapshotLabel(boot.backupId) + ' 的进度（' + count + ' 个存档文件）。恢复前的状态已自动保存为恢复前快照。' + extra, 'status'));
+      } else if (boot && boot.status === 'error') {
+        if (boot.needsRetry) body.appendChild(notice('error', '上次自动恢复未完成', (boot.message || '恢复被中断') + ' 请求仍保留，下次启动会重试；已经替换的文件可能只恢复了一部分。若已生成恢复前快照，可在下方选择它回退。', 'alert'));
+        else body.appendChild(notice('error', '排队恢复未执行', (boot.message || '请求无效') + ' 当前存档未被本次恢复改动。', 'alert'));
+      }
+      if (state.pending) {
+        var p = state.pending; var retry = p.state === 'applying';
+        var n = notice('info', retry ? '恢复等待重试' : '恢复已排队', '目标：' + snapshotLabel(p.backupId) + '。将在下次启动、游戏读取存档前执行；会先保全当前进度。' + (retry ? ' 上次尝试中断，启动时会复用恢复前保全并继续。' : ''), 'status');
+        var actions = add(n, 'div', 'wq-pending-actions');
+        var cancelBtn = button(actions, 'wq-linkbtn is-danger', retry ? '取消重试' : '取消排队');
+        on(cancelBtn, 'click', function () { ctx.runtime.cancelRestore(); });
+        n.style.flexWrap = 'wrap'; actions.style.flexBasis = '100%'; actions.style.marginTop = '0';
+        body.appendChild(n);
+      }
+      if (state.message) { var m = state.message; var t = m.type === 'success' ? 'success' : m.type === 'error' ? 'error' : m.type === 'warn' ? 'warn' : 'info'; body.appendChild(notice(t, '', m.text, t === 'error' ? 'alert' : 'status')); }
+      if (state.settingsWarning) body.appendChild(notice('warn', '设置提示', state.settingsWarning, 'status'));
+    }
+    function renderSpeed(body) {
+      var s = add(body, 'section', 'wq-section'); var sh = add(s, 'div', 'wq-section-head'); var title = add(sh, 'div', '');
+      add(title, 'div', 'wq-kicker', '01 / TEMPO'); add(title, 'h3', '', '节奏');
+      var now = add(sh, 'div', 'wq-now' + (state.settings.speed > 1 ? ' is-boost' : '')); add(now, 'span', 'wq-now-dot'); add(now, 'span', '', state.settings.speed > 1 ? state.settings.speed + '× 加速中' : '原速运行');
+      var group = add(s, 'div', 'wq-speeds'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', '游戏节奏倍率');
+      var speeds = ctx.runtime.SPEEDS || [1, 1.5, 2, 3];
+      for (var i = 0; i < speeds.length; i++) { (function (value) {
+        var selected = state.settings.speed === value;
+        var b = button(group, 'wq-choice' + (selected ? ' is-selected' : ''), ''); b.setAttribute('data-speed', String(value)); b.setAttribute('aria-pressed', selected ? 'true' : 'false'); b.setAttribute('aria-label', value + ' 倍速，' + SPEED_LABELS[String(value)] + (selected ? '，当前选中' : '')); b.title = value === 1 ? '原速，不调整游戏时间' : '切换到 ' + value + '×';
+        add(b, 'b', '', value + '×'); add(b, 'small', '', SPEED_LABELS[String(value)]);
+        on(b, 'click', function () { ctx.runtime.setSpeed(value); });
+      }(speeds[i])); }
+      add(s, 'p', 'wq-hint', '同时调整游戏里按时间计算的等待、缓动和延迟，立即生效并沿用到下次启动。逐帧计数与真实读写不会凭空加速，实际手感会受帧率影响。');
+      body.appendChild(s);
+    }
+    function renderSnapItem(list, b) {
+      var item = add(list, 'div', 'wq-snap' + (b.valid ? '' : ' is-invalid'));
+      if (!b.valid) {
+        var top = add(item, 'div', 'wq-snap-top'); add(top, 'span', 'wq-badge is-bad', '无效'); add(top, 'span', 'wq-snap-time', '无法读取的快照');
+        add(item, 'div', 'wq-snap-error', (b.error || '快照不完整') + '。这份快照不会用于恢复。');
+        return;
+      }
+      var m = b.manifest; var kindCls = m.kind === 'manual' ? ' is-manual' : m.kind === 'pre-restore' ? ' is-pre' : '';
+      var confirming = state.confirmId === b.id;
+      if (confirming) item.className += ' is-confirming';
+      var top2 = add(item, 'div', 'wq-snap-top'); add(top2, 'span', 'wq-badge' + kindCls, KIND_LABEL[m.kind] || '快照'); add(top2, 'span', 'wq-snap-time', formatDate(ctx.isoToLocal(m.createdAt)));
+      var foot = add(item, 'div', 'wq-snap-foot'); var meta = add(foot, 'div', 'wq-snap-meta');
+      var names = m.files.map(function (f) { return f.name; }); var bytes = m.files.reduce(function (a, f) { return a + f.size; }, 0);
+      var fileLine = add(meta, 'span', 'wq-snap-files', names.join(' · ')); fileLine.title = names.join(' · ');
+      add(meta, 'span', 'wq-snap-size', m.files.length + ' 个存档 · ' + ctx.formatBytes(bytes));
+      if (!confirming) {
+        var restore = button(foot, 'wq-restore', '恢复到此刻');
+        if (state.pending) { restore.disabled = true; restore.title = '已有排队中的恢复请求，请先取消它'; } else restore.title = '安排在下一次启动时恢复这份快照';
+        on(restore, 'click', function () { ctx.runtime.requestRestore(b.id); });
+      }
+      if (confirming) {
+        var c = add(item, 'div', 'wq-confirm'); c.setAttribute('role', 'group'); c.setAttribute('aria-label', '确认恢复快照');
+        add(c, 'strong', '', '下次启动时恢复这份快照？');
+        add(c, 'div', '', '启动时会先保全当前所有存档，再恢复这份快照。不在快照内的正式存档会移入恢复前快照，不会被直接删除。排队后仍可取消；重启前不会改档。');
+        var btns = add(c, 'div', 'wq-confirm-actions');
+        var cancel = button(btns, 'wq-linkbtn', '再想想'); on(cancel, 'click', function () { ctx.runtime.dismissConfirm(); });
+        var ok = button(btns, 'wq-btn is-danger', '确认排队恢复'); on(ok, 'click', function () { ctx.runtime.confirmRestore(b.id); });
+      }
+    }
+    function renderStorage(body) {
+      var s = add(body, 'section', 'wq-section'); var sh = add(s, 'div', 'wq-section-head'); var title = add(sh, 'div', '');
+      add(title, 'div', 'wq-kicker', '02 / SAVE KEEPER'); add(title, 'h3', '', '存档守护');
+      var enabled = !!state.settings.autoBackup; var status = autoDisplay();
+      var row = add(s, 'div', 'wq-auto-row'); var copy = add(row, 'div', 'wq-auto-copy'); add(copy, 'strong', '', '自动备份');
+      var line = add(copy, 'div', 'wq-auto-status' + (status.tone ? ' ' + status.tone : '')); line.setAttribute('aria-live', 'polite'); add(line, 'span', 'wq-dot'); add(line, 'span', '', status.text);
+      var sw = button(row, 'wq-switch', '', enabled ? '关闭自动备份' : '开启自动备份'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', enabled ? 'true' : 'false'); sw.setAttribute('aria-label', '自动备份'); add(sw, 'span', 'wq-switch-knob');
+      on(sw, 'click', function () { ctx.runtime.setAutoBackup(!state.settings.autoBackup); });
+      var keepRow = add(s, 'div', 'wq-retention'); add(keepRow, 'span', 'wq-retention-label', '自动快照保留'); var kg = add(keepRow, 'div', 'wq-keep-group'); kg.setAttribute('role', 'group'); kg.setAttribute('aria-label', '自动快照保留数量');
+      var keeps = ctx.runtime.KEEPS || [5, 10, 20];
+      for (var k = 0; k < keeps.length; k++) { (function (value) {
+        var selected = state.settings.autoKeep === value; var kb = button(kg, 'wq-keep' + (selected ? ' is-selected' : ''), value + ' 份', '最多保留 ' + value + ' 份自动快照'); kb.setAttribute('aria-pressed', selected ? 'true' : 'false'); on(kb, 'click', function () { if (state.settings.autoKeep !== value) ctx.runtime.setAutoKeep(value); });
+      }(keeps[k])); }
+      add(s, 'p', 'wq-hint', '新进度写入稳定后自动留存副本，旧自动快照最多保留 ' + state.settings.autoKeep + ' 份并优先清理最旧的；手动快照与恢复前保全不会被自动轮转。');
+      var actions = add(s, 'div', 'wq-actions'); var backup = button(actions, 'wq-btn is-primary', '＋ 立即备份', '立即手动备份当前存档'); backup.disabled = !!state.busy; on(backup, 'click', function () { ctx.runtime.backupNow(); });
+      var listHead = add(s, 'div', 'wq-snap-head'); var hl = add(listHead, 'div', ''); add(hl, 'h4', '', '快照记录'); add(hl, 'span', 'wq-count', state.backups.length); var refresh = button(listHead, 'wq-linkbtn', '刷新列表', '重新校验并刷新快照列表'); on(refresh, 'click', function () { ctx.runtime.refreshBackups(); render(); });
+      var list = add(s, 'div', 'wq-snap-list');
+      if (!state.backups.length) { var empty = add(list, 'div', 'wq-empty'); add(empty, 'span', 'wq-empty-mark', '◇'); add(empty, 'span', '', '还没有备份。点击「立即备份」保存第一份快照。'); }
+      else for (var i = 0; i < state.backups.length; i++) renderSnapItem(list, state.backups[i]);
+      body.appendChild(s);
+    }
+    function render() {
+      if (destroyed || !host || !toggle || !panel) return;
+      var speed = state.settings.speed; var open = !!state.open;
+      toggle.className = 'wq-toggle' + (open ? ' is-open' : '') + (speed > 1 ? ' is-hot' : ''); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); toggle.title = open ? '收起 WitchQoL 设置 (F8)' : '打开 WitchQoL 设置 (F8)';
+      badge.textContent = speed > 1 ? speed + '×' : ''; if (speed > 1) badge.setAttribute('aria-label', '当前 ' + speed + ' 倍速'); else badge.removeAttribute('aria-label');
+      if (!open) { panel.style.display = 'none'; return; }
+      panel.style.display = 'flex'; panel.textContent = ''; renderHeader(); var body = add(panel, 'div', 'wq-body'); renderNotices(body); renderSpeed(body); renderStorage(body); var foot = add(panel, 'div', 'wq-foot'); add(foot, 'b', '', '仅存本机 · 不上传存档'); add(foot, 'span', '', 'F8 开关 · Esc 收起');
+    }
+    function onKey(e) {
+      if (destroyed) return; var key = e && e.key; var code = e && e.keyCode;
+      if (key === 'F8' || code === 119) { if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); state.open = !state.open; render(); }
+      else if (state.open && (key === 'Escape' || key === 'Esc' || code === 27)) { if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); state.open = false; render(); }
+    }
+    return {
+      mount: function () {
+        if (destroyed || host) return;
+        styleEl = doc.createElement('style'); styleEl.setAttribute('data-witchqol', 'styles'); styleEl.textContent = CSS; (doc.head || doc.documentElement).appendChild(styleEl);
+        host = doc.createElement('div'); host.id = 'witchqol-ui'; host.className = 'wq-root'; host.setAttribute('data-version', ctx.version);
+        toggle = doc.createElement('button'); toggle.type = 'button'; toggle.className = 'wq-toggle'; toggle.setAttribute('aria-label', '打开或收起 WitchQoL 设置面板'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'witchqol-panel');
+        add(toggle, 'span', 'wq-toggle-mark', '✦'); add(toggle, 'span', '', 'QoL'); badge = add(toggle, 'span', 'wq-toggle-badge', '');
+        on(toggle, 'click', function () { state.open = !state.open; render(); });
+        panel = el('div', 'wq-panel'); panel.id = 'witchqol-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'WitchQoL 体验优化设置'); panel.style.display = 'none';
+        host.appendChild(toggle); host.appendChild(panel); doc.body.appendChild(host);
+        for (var i = 0; i < stopEvents.length; i++) host.addEventListener(stopEvents[i], stop);
+        doc.addEventListener('keydown', onKey, true);
+        render();
+      },
+      render: render,
+      destroy: function () { if (destroyed) return; destroyed = true; if (doc) doc.removeEventListener('keydown', onKey, true); if (host && host.parentNode) host.parentNode.removeChild(host); if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl); host = null; styleEl = null; panel = null; toggle = null; badge = null; }
+    };
+  }
+  return createUI;
+}));
+
+</script>
+<script>
+
+(function () {
+  var params = new URLSearchParams(location.search);
+  var confirmMode = params.get('state') === 'confirm';
+  var now = Date.now();
+  function ago(minutes) { return new Date(now - minutes * 60000).toISOString(); }
+  var state = {
+    settings: { version: 1, speed: 2, autoBackup: true, autoKeep: 10 },
+    settingsWarning: null, pending: null, monitorStatus: { status: 'unchanged' },
+    message: { type: 'success', text: '已切换到 2×；等待与动画现在会更快。' },
+    confirmId: null, open: true, busy: false, version: '0.1.0', bootInfo: { status: 'not-run' },
+    backups: [
+      { valid: true, id: 'demo-auto', manifest: { kind: 'auto', createdAt: ago(6), files: [ { name: 'life.gcdata', size: 221243 }, { name: 'gamedata1.gcdata', size: 81420 } ] } },
+      { valid: true, id: 'demo-manual', manifest: { kind: 'manual', createdAt: ago(37), files: [ { name: 'life.gcdata', size: 221243 }, { name: 'gamedata1.gcdata', size: 81420 } ] } },
+      { valid: true, id: 'demo-pre', manifest: { kind: 'pre-restore', createdAt: ago(122), files: [ { name: 'life.gcdata', size: 219904 }, { name: 'gamedata1.gcdata', size: 80144 } ] } }
+    ]
+  };
+  if (confirmMode) { state.confirmId = 'demo-manual'; state.message = null; }
+  function show() { ui.render(); }
+  var runtime = {
+    VERSION: '0.1.0', SPEEDS: [1, 1.5, 2, 3], KEEPS: [5, 10, 20],
+    setSpeed: function (value) { value = Number(value); state.settings.speed = value; state.message = { type: 'success', text: value === 1 ? '已恢复原速；等待与动画回到正常节奏。' : '已切换到 ' + value + '×；等待与动画现在会更快。' }; show(); return true; },
+    setAutoBackup: function (enabled) { state.settings.autoBackup = !!enabled; state.message = { type: 'success', text: enabled ? '自动备份已开启；检测到新进度并写入稳定后会保存。' : '自动备份已关闭；已有快照会继续保留。' }; show(); },
+    setAutoKeep: function (keep) { state.settings.autoKeep = Number(keep); state.message = { type: 'success', text: '自动快照最多保留 ' + keep + ' 份。手动与恢复前快照不受影响。' }; show(); return true; },
+    backupNow: function () { state.message = { type: 'success', text: '已保存手动快照（2 个存档文件）。' }; show(); },
+    refreshBackups: function () { state.message = { type: 'info', text: '快照列表已刷新。' }; show(); },
+    requestRestore: function (id) { state.confirmId = id; state.message = null; show(); },
+    dismissConfirm: function () { state.confirmId = null; show(); },
+    confirmRestore: function (id) { state.confirmId = null; state.pending = { backupId: id }; state.message = { type: 'success', text: '已排队。请正常退出并重新启动游戏；新进度载入前会先保全当前存档，再恢复这份快照。' }; show(); return true; },
+    cancelRestore: function () { state.pending = null; state.message = { type: 'info', text: '已取消排队恢复；当前存档不会被改动。' }; show(); }
+  };
+  function formatBytes(bytes) { if (bytes < 1024) return bytes + ' B'; if (bytes < 1048576) return (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB'; return (bytes / 1048576).toFixed(1) + ' MB'; }
+  var ui = window.WitchQoLUi.createUI({ env: window, runtime: runtime, state: state, bootInfo: state.bootInfo, formatBytes: formatBytes, isoToLocal: function (iso) { return new Date(iso); }, version: '0.1.0' });
+  ui.mount();
+}());
+
+</script>
+
+</body></html>

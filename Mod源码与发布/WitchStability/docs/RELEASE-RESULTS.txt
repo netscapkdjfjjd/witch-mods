@@ -1,0 +1,17 @@
+Archive: release/WitchStability-v0.2.0.zip
+Archive bytes: 31344
+Archive SHA-256: ee8364c9c71eb5fadf4638112ad935f179fe094263351eff751c97fd69cc67b9
+Extracted file-set check: 9 files
+SHA-256 OK  c88b134d21a407cb76e9f3336a4b3c80bc14140dcf20034b90acf0ec3cd6d7ed  install-manifest.json
+SHA-256 OK  81c68e0d48d632972bf9242c914258c6314ca7b4a6652f7c41b55a26e71c1608  install.ps1
+SHA-256 OK  ff3b2983c25b8130b7bc340cf2136b08dc0b0ec6856962c11f2f259262794cc4  mod/WitchStability/script.js
+SHA-256 OK  3b35d15cdf41a35928f84664ceff621a8df3f975ea14aa101474e9b4272c14a1  uninstall.ps1
+SHA-256 OK  e90bfd1b0f30931c91d5d9033a98225a3b835c1dcc59d0851858df433b5c1f9d  一键卸载.cmd
+SHA-256 OK  5e2af2ff521348c2559e04af74b29124b67ff255a0edccb54e94a9d0bd7377c1  双击安装.cmd
+SHA-256 OK  266ae683d102b76a9da2282b3c9451493f87d933c2054ab536359a9c2c38fd7a  只读审计.md
+SHA-256 OK  e37f74c44249cb5e0e3ad92182669f1b349efb89e2b44351b6360d2ea9c5f996  安装与回滚.md
+Manifest, extracted payload hash, docs UTF-8 and PS1 BOM: OK
+Extracted 双击安装.cmd on synthetic game: exit 0, payload exact, other Mod bytes preserved, original script untouched
+Extracted 一键卸载.cmd on synthetic game: exit 0, own entry and payload removed, other Mod bytes preserved, both backups retained
+Extracted 双击安装.cmd on non-game directory: refused with nonzero exit, no files written
+Release verification: PASS (synthetic game only; real game not tested)

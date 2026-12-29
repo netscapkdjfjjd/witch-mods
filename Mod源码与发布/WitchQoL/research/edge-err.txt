@@ -1,0 +1,5 @@
+[22292:7912:1227/145349.645:WARNING:chrome\browser\chrome_browser_main_win.cc:1647] Edge is running elevated: 3
+[22292:7912:1227/145349.789:WARNING:chrome\browser\extensions\activity_log\activity_log_policy.cc:71] Scheduling init
+[22292:7912:1227/145349.791:WARNING:chrome\browser\extensions\activity_log\activity_log_policy.cc:71] Scheduling init
+[22292:11160:1227/145350.130:INFO:chrome\common\importer\edge_chrome_importer_utils_win.cc:34] Google chrome user data path not found.
+[22292:7912:1227/145350.190:INFO:CONSOLE:231] "Uncaught TypeError: window.WitchQoLUi.createUI is not a function", source: file:///D:/360/witch-qol/research/ui-preview.html (231)

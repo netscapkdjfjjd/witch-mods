@@ -1,0 +1,15 @@
+{
+  "publishedFileId": 3865033749,
+  "createdAt": "2026-12-28T19:36:57+0800",
+  "title": "WitchCGGrowth — 战败CG只收录图鉴 · 技能点改由首次击败发放",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\cggrowth-content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_cggrowth\\01_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_cggrowth\\02_rule.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_cggrowth\\03_ledger.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_cggrowth\\04_usage.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T19:37:24+0800",
+  "changeNote": "v0.1.0: initial release. Defeat CG no longer grants points; first victory over each CG enemy grants +1 Pink Slime. CG gallery viewing unchanged."
+}

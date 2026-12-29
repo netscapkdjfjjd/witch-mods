@@ -1,0 +1,16 @@
+{
+  "publishedFileId": 3864949200,
+  "createdAt": "2026-12-28T15:37:30+0800",
+  "title": "WitchReadability — 战斗卡牌悬停放大（2× 高清 · 不挡点数）",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\readability-content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_readability_v2\\01_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_readability_v2\\02_slots.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_readability_v2\\03_detail.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_readability_v2\\04_usage.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T17:35:16+0800",
+  "changeNote": "v0.3.5：悬停我方手牌/主动牌时，在敌方卡牌上方显示敌方加成功骰（敌方最终点数），原始骰不同时附带原始值与差值；移开即隐藏；其余功能与内容不变",
+  "previewStyle": "warm parchment / witch journal, 4 images"
+}

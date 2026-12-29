@@ -1,0 +1,3 @@
+const fs=require('fs'); const s=fs.readFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchQoL/research/stages/readable_stage1.js','utf8');
+for(const needle of ['String.fromCharCode','mod_start','oldGUI_BattleInit','showHitEffect','%2F%2F%40cannot']){let i=s.indexOf(needle);console.log('NEEDLE',needle,'at',i,'count',s.split(needle).length-1);if(i>=0)console.log(JSON.stringify(s.slice(Math.max(0,i-260),i+420)));}
+console.log('TAIL RAW',JSON.stringify(s.slice(-1000)));

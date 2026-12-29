@@ -1,0 +1,8 @@
+[9080:3776:1227/145508.235:ERROR:google_update_settings.cc(251)] Failed opening key Software\nwjs to set usagestats; result: 5
+[9080:15604:1227/145508.249:WARNING:account_consistency_mode_manager.cc(64)] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
+[9080:15604:1227/145508.290:WARNING:push_messaging_service_factory.cc(37)] PushMessagingService could not be built because InstanceID is unexpectedly disabled
+[9080:15604:1227/145511.305:ERROR:device_event_log_impl.cc(214)] [14:55:11.305] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9080:15604:1227/145511.323:ERROR:device_event_log_impl.cc(214)] [14:55:11.322] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9080:15604:1227/145511.324:ERROR:device_event_log_impl.cc(214)] [14:55:11.323] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9080:15604:1227/145511.325:ERROR:device_event_log_impl.cc(214)] [14:55:11.325] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9080:15604:1227/145511.328:ERROR:device_event_log_impl.cc(214)] [14:55:11.328] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)

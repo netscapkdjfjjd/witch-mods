@@ -1,0 +1,48 @@
+'use strict';
+// Assembles one standalone, dependency-free Mod script from auditable UMD sources.
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+function readSource(name) { return fs.readFileSync(path.join(root, 'src', name), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'); }
+const names = ['Rules', 'Art', 'Style', 'Guide', 'Main'];
+const sources = names.map(function (name) { return readSource(name.toLowerCase() + '.js'); });
+const version = /var VERSION = '([^']+)';/.exec(sources[0])[1];
+sources.forEach(function (source, index) { if (!source.includes("var VERSION = '" + version + "';")) throw new Error('module version mismatch: ' + names[index]); });
+const fingerprint = crypto.createHash('sha256').update(sources.join('\n')).digest('hex').slice(0, 16);
+const lines = [];
+lines.push('/*! WitchTacticalInfo v' + version + ' | standalone optional rules reference | bundled from src/rules.js + src/art.js + src/style.js + src/guide.js + src/main.js | sources ' + fingerprint + ' */');
+lines.push('(function (rootWindow) {');
+lines.push("  'use strict';");
+lines.push("  var nodeRequire = typeof require === 'function' ? require : null;");
+lines.push('  if (!nodeRequire) throw new Error("WitchTacticalInfo must run in the game Node/Node-WebKit context");');
+lines.push('  // Each embedded UMD gets private CommonJS locals and never replaces the host loader exports.');
+names.forEach(function (name, index) {
+  lines.push('  function load' + name + '(module, exports, require) {');
+  lines.push(sources[index].replace(/\s+$/, ''));
+  lines.push('    return module.exports;');
+  lines.push('  }');
+});
+lines.push('  try {');
+lines.push('    var __rules = loadRules({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __art = loadArt({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __style = loadStyle({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __guide = loadGuide({ exports: {} }, {}, nodeRequire);');
+lines.push('    var __main = loadMain({ exports: {} }, {}, nodeRequire);');
+lines.push('    __main.createRuntime({ root: rootWindow, nodeRequire: nodeRequire, modules: { Rules: __rules, Art: __art, Style: __style, Guide: __guide } });');
+lines.push('  } catch (error) {');
+lines.push("    // A boot fault is logged to console only: no file writes and no partial hooks are kept.");
+lines.push("    try { if (rootWindow.console && rootWindow.console.error) rootWindow.console.error('[WitchTacticalInfo] boot failed', error); } catch (_) {}");
+lines.push('  }');
+lines.push("}(typeof window !== 'undefined' ? window : this));");
+lines.push('');
+const bundle = lines.join('\n');
+new vm.Script(bundle, { filename: 'WitchTacticalInfo/script.js' });
+const outDir = path.join(root, 'release', 'WitchTacticalInfo');
+fs.mkdirSync(outDir, { recursive: true });
+const out = path.join(outDir, 'script.js');
+fs.writeFileSync(out, bundle, 'utf8');
+const info = { name: 'WitchTacticalInfo', version: version, fingerprint: fingerprint, bundle: 'release/WitchTacticalInfo/script.js', bytes: Buffer.byteLength(bundle), sha256: crypto.createHash('sha256').update(bundle).digest('hex'), modules: names };
+fs.writeFileSync(path.join(root, 'release', 'build-info.json'), JSON.stringify(info, null, 2) + '\n', 'utf8');
+process.stdout.write(JSON.stringify(info, null, 2) + '\n');

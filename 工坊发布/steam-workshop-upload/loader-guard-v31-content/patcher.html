@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WitchLoaderGuard v3.1 · 离线补丁器</title>
+<style>
+body{margin:0;background:#1e1418;color:#fff3e2;font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;}
+header{background:linear-gradient(180deg,#3b1a2c,#24121e);border-bottom:3px solid #140810;padding:18px 20px;}
+h1{margin:0;font-size:22px;color:#ffd23f;text-shadow:2px 2px 0 #140810;}
+.tag{display:inline-block;background:#ff2f7e;color:#fff3e2;border:2px solid #140810;border-radius:999px;padding:1px 12px;font-weight:700;font-size:13px;margin-left:8px;}
+main{max-width:860px;margin:0 auto;padding:18px 20px 60px;}
+ol{padding-left:22px} li{margin:6px 0}
+.card{background:#2a1826;border:3px solid #140810;border-radius:16px;box-shadow:0 5px 0 #140810;padding:16px 18px;margin:14px 0;}
+button,#dl{display:inline-block;background:#ffd23f;color:#1e1418;border:3px solid #140810;border-radius:12px;box-shadow:0 4px 0 #140810;padding:9px 20px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin:8px 8px 0 0;}
+button:disabled{opacity:.5;cursor:default}#dl[hidden]{display:none}
+#status{font-weight:700;margin-top:10px;white-space:pre-wrap}
+.ok{color:#7cecbc}.bad{color:#ff6b81}
+code{background:#140810;padding:1px 6px;border-radius:6px;color:#ffd23f}
+footer{color:#b9a2ae;font-size:13px;margin-top:26px}
+</style></head><body>
+<header><h1>WitchLoaderGuard v3.1 <span class="tag">离线补丁器</span></h1><div>修《魔女黏糊笔记》1.14 自带 Mod 加载器：共享作用域 / mod.txt 解析 / 自动追加</div></header>
+<main>
+<div class="card"><b>这个页面做什么？</b>把你游戏目录里的 <code>script.js</code> 选进来，在浏览器本地把它替换为装好 WitchLoaderGuard v3.1 的版本，然后下载替换回去。整页离线运行，不上传任何文件。</div>
+<div class="card"><b>用法（手机 / 盖世游戏 / 无 Node 的电脑都适用）</b>
+<ol>
+<li>先在文件管理器里找到游戏目录，把原来的 <code>script.js</code> <b>复制一份备份</b>（例如改名 <code>script.orig.bak</code> 放到别处）。</li>
+<li>点下面「选择 script.js」，选中游戏目录里的那个文件（约 9 MB）。</li>
+<li>看到「生成成功」后点「下载补丁版 script.js」。</li>
+<li>把下载得到的 <code>script.js</code> 覆盖回游戏目录（原文件必须先备份）。</li>
+<li>完全退出并重启游戏。标题栏出现「mod版本」后，其他 Mod 点订阅即可。</li>
+</ol>
+</div>
+<div class="card">
+<input type="file" id="file" accept=".js,application/javascript,text/javascript" style="display:none">
+<button id="pick" type="button">① 选择游戏目录的 script.js</button>
+<button id="apply" type="button" disabled>② 生成补丁版</button>
+<a id="dl" hidden download="script.js">③ 下载补丁版 script.js</a>
+<div id="status">尚未选择文件。</div>
+</div>
+<div class="card"><b>注意</b><ul>
+<li>本工具只识别 1.14 的已知加载器结构（<code>original</code> / <code>v3</code> / <code>v3.1</code>）；遇到未知结构会拒绝生成，不会猜测。</li>
+<li>已经是 v3.1（且内容一致）时不需要再打补丁；若显示未知结构，请先恢复原版 <code>script.js</code> 或等待工具适配。</li>
+<li>还原方法：把步骤 1 的备份文件改回 <code>script.js</code> 覆盖即可。</li>
+</ul></div>
+<footer>WitchLoaderGuard v3.1 离线补丁器 · 与 <code>v31/install.cjs</code> 使用相同的结构识别与替换算法 · 非官方作品，与游戏作者无关。</footer>
+</main>
+<script>
+var LOADER_SRC = "/*mod_start*//*this is the mod framework for gc game developer*/\n;(function () {\n    window.document.title += 'mod版本';\n    try {\n        var __wl_fs = require('fs');\n        if (!__wl_fs.existsSync('./mod.txt')) { __wl_fs.writeFileSync('./mod.txt', ''); }\n\n        // ---- mod.txt parsing (BOM / CRLF / blank lines / whitespace tolerant) ----\n        var __wl_text = __wl_fs.readFileSync('./mod.txt').toString();\n        if (__wl_text.charCodeAt(0) === 0xFEFF) __wl_text = __wl_text.slice(1);\n        __wl_text = __wl_text.replace(/\\uFEFF/g, '');\n        var __wl_lines = __wl_text.split(/\\r?\\n|\\r/);\n        var __wl_modList = [];\n        for (var __wl_li = 0; __wl_li < __wl_lines.length; __wl_li++) {\n            var __wl_line = __wl_lines[__wl_li].trim();\n            if (!__wl_line) continue;\n            var __wl_entry = __wl_line.split(/[|/:]/);\n            __wl_entry[0] = String(__wl_entry[0] || '').trim();\n            if (__wl_entry.length > 1) __wl_entry[1] = String(__wl_entry[1] || '').trim();\n            if (!__wl_entry[0]) continue;\n            __wl_modList.push(__wl_entry);\n        }\n\n        var __wl_codeLS = {};\n        var __wl_workshopPath = '../../workshop/content/' + 3265880;\n        var __wl_appendBuf = null;\n        function __wl_appendOn(__wl_name) {\n            if (__wl_appendBuf === null) {\n                __wl_appendBuf = __wl_fs.readFileSync('./mod.txt').toString();\n                if (__wl_appendBuf.charCodeAt(0) === 0xFEFF) __wl_appendBuf = __wl_appendBuf.slice(1);\n            }\n            var __wl_prefix = (__wl_appendBuf.length > 0 && !/\\r?\\n$/.test(__wl_appendBuf)) ? '\\n' : '';\n            var __wl_added = __wl_name + ':on\\n';\n            __wl_fs.appendFileSync('./mod.txt', __wl_prefix + __wl_added);\n            __wl_appendBuf += __wl_prefix + __wl_added;\n        }\n        if (__wl_fs.existsSync(__wl_workshopPath)) {\n            var __wl_dirs = __wl_fs.readdirSync(__wl_workshopPath);\n            for (var __wl_di = 0; __wl_di < __wl_dirs.length; __wl_di++) {\n                if (!__wl_fs.lstatSync(__wl_workshopPath + '/' + __wl_dirs[__wl_di]).isDirectory()) continue;\n                var __wl_two = __wl_fs.readdirSync(__wl_workshopPath + '/' + __wl_dirs[__wl_di]);\n                for (var __wl_tj = 0; __wl_tj < __wl_two.length; __wl_tj++) {\n                    if (!__wl_two[__wl_tj].startsWith('ScriptNameFlag_')) continue;\n                    var __wl_name = __wl_two[__wl_tj].slice(15).split('.')[0];\n                    if (!__wl_fs.existsSync(__wl_workshopPath + '/' + __wl_dirs[__wl_di] + '/script.js')) continue;\n                    __wl_codeLS[__wl_name] = __wl_workshopPath + '/' + __wl_dirs[__wl_di] + '/script.js';\n                    if (__wl_modList.findIndex(function (__wl_item) { return __wl_item[0] == __wl_name; }) == -1) {\n                        __wl_appendOn(__wl_name);\n                        __wl_modList.push([__wl_name, 'on']);\n                    }\n                }\n            }\n        }\n\n        // Compatibility aliases: a few mods (CardInherit, StartingLoadout, ...) read loader\n        // variables by their legacy names at eval time. The loader itself only uses __wl_*,\n        // so even if a mod overwrites an alias the loader is unaffected; aliases are restored\n        // before every mod eval.\n        var fs, modList, codeLS;\n        for (var __wl_i = 0; __wl_i < __wl_modList.length; __wl_i++) {\n            var __wl_one = __wl_modList[__wl_i];\n            if (!__wl_one || __wl_one[1] != 'on') continue;\n            var __wl_modName = __wl_one[0];\n            fs = __wl_fs; modList = __wl_modList; codeLS = __wl_codeLS;\n            try {\n                var __wl_script = __wl_fs.readFileSync(__wl_codeLS[__wl_modName] ? __wl_codeLS[__wl_modName] : './mod/' + __wl_modName + '/script.js').toString();\n                eval(__wl_script);\n            } catch (e) {\n                alert('error:mod:' + __wl_modName + ':' + e.toString());\n            }\n        }\n    } catch (e) { alert('error:' + e.toString()); }\n})();\n/*mod_end*/";
+</script>
+<script>
+// WitchLoaderGuard web patcher core — byte-preserving port of v31/install.cjs buildPatched().
+// Works on a latin1 "binary string" (one char per byte) exactly like the Node installer.
+(function (global) {
+  'use strict';
+  var S = '%2F*mod_start*%2F', E = '%2F*mod_end*%2F';
+  function readLoader(text) {
+    var a = text.indexOf(S), b = text.indexOf(E);
+    if (a < 0 || b < 0 || b <= a) throw new Error('loader markers (*mod_start*/*mod_end*) not found');
+    var region = text.slice(a, b + E.length);
+    var parts = region.split('`');
+    if (parts.length % 2 !== 1) throw new Error('unexpected loader chunk layout (backtick count ' + (parts.length - 1) + ')');
+    var chunks = [];
+    for (var i = 0; i < parts.length; i += 2) chunks.push(parts[i]);
+    var decoded;
+    try { decoded = chunks.map(function (c) { return decodeURIComponent(c); }).join(''); } catch (e) { throw new Error('cannot decode loader chunk: ' + e.message); }
+    return { a: a, b: b, region: region, parts: parts, chunks: chunks, decoded: decoded };
+  }
+  function classify(decoded) {
+    if (decoded.indexOf('__wl_fs') >= 0 && decoded.indexOf('__wl_modList') >= 0) return 'v3.1';
+    if (decoded.indexOf('__witchLoaderIndex_9f3c__') >= 0) return 'v3';
+    if (decoded.indexOf('eval(script)') >= 0 && decoded.indexOf('modList') >= 0) return 'original';
+    return 'unknown';
+  }
+  function splitEncoded(enc, weights) {
+    var total = weights.reduce(function (x, y) { return x + y; }, 0);
+    var cuts = [0], acc = 0, i;
+    for (i = 0; i < weights.length - 1; i++) {
+      acc += weights[i];
+      var p = Math.max(1, Math.min(enc.length - 1, Math.floor(enc.length * acc / total)));
+      while (p < enc.length - 1 && enc[p] !== '%') p++;
+      cuts.push(p);
+    }
+    cuts.push(enc.length);
+    for (i = 1; i < cuts.length; i++) if (cuts[i] <= cuts[i - 1]) throw new Error('encoded loader split produced an empty chunk');
+    return cuts.slice(0, -1).map(function (c, idx) { return enc.slice(c, cuts[idx + 1]); });
+  }
+  function buildPatched(scriptText, loaderSource) {
+    var info = readLoader(scriptText);
+    var state = classify(info.decoded);
+    var newSource = String(loaderSource).replace(/\r\n/g, '\n');
+    try { new Function(newSource); } catch (e) { throw new Error('embedded loader-v31.js is not valid JS: ' + e.message); }
+    var enc = encodeURIComponent(newSource);
+    var weights = info.chunks.map(function (c) { return c.length; });
+    if (!weights.length || weights.some(function (w) { return !(w > 0); })) throw new Error('unexpected empty loader chunk');
+    if (weights.length !== 4) {
+      var partsX = info.parts.slice();
+      for (var j = 0; j < info.parts.length; j += 2) partsX[j] = j === 0 ? enc : '';
+      return { state: state, text: scriptText.slice(0, info.a) + partsX.join('`') + scriptText.slice(info.b + E.length) };
+    }
+    var weights4 = [];
+    for (var k = 0; k < 4; k++) weights4.push(weights[Math.min(k, weights.length - 1)] || 1);
+    var pieces = splitEncoded(enc, weights4);
+    var parts = info.parts.slice();
+    for (var i = 0; i < 4; i++) parts[i * 2] = pieces[i];
+    return { state: state, text: scriptText.slice(0, info.a) + parts.join('`') + scriptText.slice(info.b + E.length) };
+  }
+  function bytesToLatin1(u8) {
+    var out = '', CH = 0x8000;
+    for (var i = 0; i < u8.length; i += CH) out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return out;
+  }
+  function latin1ToBytes(s) {
+    var u8 = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i) & 255;
+    return u8;
+  }
+  var api = { readLoader: readLoader, classify: classify, splitEncoded: splitEncoded, buildPatched: buildPatched, bytesToLatin1: bytesToLatin1, latin1ToBytes: latin1ToBytes, S: S, E: E };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else global.WitchLoaderPatcher = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+(function(){
+  var P = window.WitchLoaderPatcher;
+  var fileEl = document.getElementById("file"), pick = document.getElementById("pick"), applyBtn = document.getElementById("apply"), dl = document.getElementById("dl"), status = document.getElementById("status");
+  var pending = null, lastName = "script.js";
+  function say(msg, cls){ status.textContent = msg; status.className = cls || ""; }
+  pick.addEventListener("click", function(){ fileEl.value = ""; fileEl.click(); });
+  fileEl.addEventListener("change", function(){
+    var f = fileEl.files && fileEl.files[0]; if (!f) return;
+    lastName = f.name || "script.js"; dl.hidden = true; applyBtn.disabled = true;
+    say("正在读取 " + lastName + " ...");
+    f.arrayBuffer().then(function(buf){
+      var u8 = new Uint8Array(buf); var text = P.bytesToLatin1(u8); var info;
+      try { info = P.readLoader(text); } catch (e) { say("✘ 这不是可识别的游戏 script.js：" + e.message, "bad"); return; }
+      var state = P.classify(info.decoded);
+      window.__wl_last = { text: text, state: state, size: u8.length };
+      if (state === "unknown") { say("✘ 检测到未知 loader 结构（可能不是 1.14，或已被其他工具修改）。为安全起见不会打补丁。", "bad"); return; }
+      if (state === "v3.1") { say("当前已是 v3.1（" + u8.length + " 字节）。无需再次补丁；仍想重刷请点「生成补丁版」。", "ok"); applyBtn.disabled = false; return; }
+      say("检测到 loader 状态：" + state + "（" + u8.length + " 字节）。可以生成补丁版。", "ok"); applyBtn.disabled = false;
+    }).catch(function(e){ say("读取失败：" + e, "bad"); });
+  });
+  applyBtn.addEventListener("click", function(){
+    if (!window.__wl_last) return;
+    try {
+      var r = P.buildPatched(window.__wl_last.text, LOADER_SRC);
+      var bytes = P.latin1ToBytes(r.text);
+      var blob = new Blob([bytes], { type: "application/octet-stream" });
+      pending = URL.createObjectURL(blob);
+      dl.href = pending; dl.download = "script.js"; dl.hidden = false;
+      say("✔ 生成成功：原 " + window.__wl_last.size + " 字节 → 新 " + bytes.length + " 字节（loader: " + r.state + " → v3.1）。先确认已备份原 script.js，再点下载并覆盖。", "ok");
+    } catch (e) { say("✘ 生成失败：" + (e && e.message || e), "bad"); }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,43 @@
+[h1]WitchQoL — 魔女黏糊笔记 · 时光手札[/h1]
+[b]自动把每页存档收进一本手札：真实画面缩略图、命名留存、自定义保留上限、一键读回那一刻。[/b]
+
+WitchQoL 是适用于《魔女黏糊笔记》1.14 的本地存档体验 Mod。保留原生画风与存取档流程，只在原生保存成功后为存档文件多留一份副本（快照），并提供一个可收纳的手札界面回看与读回。它不联网、不改原生脚本 / 素材 / 存档内容、不接管游戏时钟或战斗规则。
+
+[h2]功能（v0.3.0）[/h2]
+[list]
+[*][b]原生保存后自动留页[/b]：只在游戏原生保存成功回调之后留存快照，不轮询；每份快照带 manifest，自动校验 SHA-256。原生槽位页与自动进度页两个桶各自保留，默认各 10 份。
+[*][b]真实画面缩略图[/b]：保存时用 Laya.stage.drawToCanvas 重新渲染整个画面，再缩成 320 宽 JPEG 并随快照封存校验；空白 / 黑帧回退原生截图或文字占位（v0.3.0 修复旧版黑图问题）。
+[*][b]命名留存 / 自定义上限[/b]：手动快照可起名（≤40 字）；自动页保留上限可在手札里选 5 / 10 / 20 或输入 1–100 任意整数并立即生效；手动页与恢复前保全页不参与自动轮换。
+[*][b]一键读档[/b]（实验性）：详情页点「立即读档」→ 写入恢复请求并自动重载 → 启动时先生成「恢复前保全」快照，再在原生读取前替换为目标快照文件 → 成功后在标题页自动点「继续」进入该时刻。
+[*][b]删除快照[/b]：有效快照与损坏条目均可删除（二次确认）；只删手札里的快照目录，不影响当前 savedata。
+[*][b]手札入口[/b]：右侧中部小齿轮；点它或按 F8 打开，Esc 收起。可拖动并记住位置，可选完整 / 小图标 / 隐藏。
+[*][b]保存后卡顿优化（v0.2.3+）[/b]：备份校验结果按文件系统签名缓存，保存完成后的热路径不再对全部历史备份重复 SHA-256；手动刷新与恢复前仍强制全量校验。
+[/list]
+
+[h2]安装[/h2]
+[list]
+[*]在创意工坊页面点击「订阅」。启动器通常会自动把 WitchQoL:on 写入 mod.txt；若没有，请手动加一行 WitchQoL:on 后重启游戏。
+[*]重启游戏，右侧中部出现小齿轮；点它或按 F8 打开时光手札，Esc 收起。
+[*]与 WitchFlow 同时使用时，请在 mod.txt 中把 [b]WitchQoL 排在 WitchFlow 之前[/b]（否则 WitchFlow 的提前回调可能被误当成真实保存完成）。
+[*]日志位于游戏目录 witchqol/runtime.log；快照在 witchqol/backups，设置在 witchqol/settings.json。
+[/list]
+
+[h2]与 Steam 云存档的关系[/h2]
+[list]
+[*]游戏原生进度（savedata/*.gcdata）仍由 Steam 云同步，本 Mod 不改变这一点。
+[*]时光手札自己的快照、缩略图、设置只保存在本机，[b]不会上传到 Steam 云[/b]；换机器 / 重装系统时如需保留手札，请手动备份游戏目录下的 witchqol 文件夹。
+[*]读档后用旧快照替换的是本机 savedata 文件；之后 Steam 云会按正常流程同步这一进度。
+[/list]
+
+[h2]风险与限制（请阅读）[/h2]
+[list]
+[*][b]读档是实验性功能[/b]：点「立即读档」会立即重载窗口，当前尚未保存的游戏内操作会失去；请先让游戏正常保存当前进度。取消、异常中断与长流程一致性尚未完整验收。
+[*]快照是存档文件的副本，会占用磁盘空间；自动保留上限可自行调小。
+[*]本 Mod 不加速、不改骰子 / 伤害 / 费用 / 奖励 / 战斗规则，不修改其他 Mod 文件。
+[*]仅针对本机游戏 1.14 / NW.js 开发与测试；实机已验证 v0.3.0（真实缩略图、命名、上限、删除、一键读档恢复 42ms → 约 4.4s 自动点「继续」），未做全流程长时回归。
+[*]非官方 Mod，与游戏作者无关；不包含游戏本体、存档或第三方 Mod。
+[/list]
+
+[h2]English[/h2]
+[b]WitchQoL — Time Journal: local save snapshots, real thumbnails, one-click restore[/b]
+Client-side save-journal mod for 魔女黏糊笔记 v1.14. After each successful native save it copies the save files into a local snapshot book with a 320px JPEG thumbnail rendered from the live stage (SHA-256 sealed), named manual pages, custom auto-keep (1–100), delete, and an experimental one-click restore (pre-restore backup, reload, replace before native load, auto-click Continue). A draggable gear or F8 opens the journal; Esc closes it. No network, no edits to native scripts/assets/save content, no clock or battle changes. Snapshots live under game dir witchqol/backups and are NOT synced by Steam Cloud (native savedata remains cloud-synced). Restoring reloads the window and discards unsaved in-game actions; the restore path is experimental. Use WitchQoL before WitchFlow in mod.txt when both are installed. Unofficial mod, not affiliated with the game author.

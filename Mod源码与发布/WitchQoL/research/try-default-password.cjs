@@ -1,0 +1,2 @@
+const fs=require('fs'); const {decryptZipAes}=require('./decrypt-save.cjs');
+for(const p of process.argv.slice(2)){for(const pw of ['gc_zip','gcdata','GameCreator','GameCreator2024']){try{const o=decryptZipAes(fs.readFileSync(p),pw); console.log(p.split('\\').pop(),pw,'OK',o.length,JSON.stringify(o.toString('utf8',0,140)));}catch(e){console.log(p.split('\\').pop(),pw,e.message)}}}

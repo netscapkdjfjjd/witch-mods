@@ -1,0 +1,1 @@
+const fs=require('fs');for(const i of [102,103]){let src=fs.readFileSync('D:/360/魔女黏糊笔记Mod工作区/Mod源码与发布/WitchDeckRead/research/decoded-'+i+'.js','utf8');for(const m of src.matchAll(/eval\(/g)){console.log('\nPOS',m.index,'BEFORE',src.slice(Math.max(0,m.index-70),m.index),'AFTER',src.slice(m.index,m.index+95));}console.log('tail escaped',src.slice(2700,3000));}

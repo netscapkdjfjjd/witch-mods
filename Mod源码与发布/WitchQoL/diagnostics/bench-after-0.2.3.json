@@ -1,0 +1,92 @@
+{
+  "label": "after-0.2.3",
+  "core": "D:\\360\\witch-qol\\src\\core.js",
+  "coreSha256": "b9b03013cdcdf190",
+  "fixture": {
+    "backups": 24,
+    "saveBytes": 460800,
+    "saves": 12,
+    "repeatList": 20
+  },
+  "coldListMs": 57.22,
+  "warmListMs": {
+    "avg": 13.41,
+    "min": 9.43,
+    "p50": 12.96,
+    "p95": 19.79,
+    "max": 19.79
+  },
+  "dedupeListMs": {
+    "avg": 11.38,
+    "min": 9.34,
+    "p50": 11.75,
+    "p95": 13.09,
+    "max": 13.09
+  },
+  "createSnapshotMs": {
+    "avg": 29.13,
+    "min": 26.88,
+    "p50": 29.32,
+    "p95": 31.86,
+    "max": 31.86
+  },
+  "postPruneListMs": {
+    "avg": 13.27,
+    "min": 11.64,
+    "p50": 12.36,
+    "p95": 22.32,
+    "max": 22.32
+  },
+  "refreshListMs": {
+    "avg": 13.02,
+    "min": 11.1,
+    "p50": 12.42,
+    "p95": 20.87,
+    "max": 20.87
+  },
+  "hotPathMs": {
+    "avg": 42.15,
+    "min": 38.58,
+    "p50": 42.08,
+    "p95": 52.24,
+    "max": 52.24
+  },
+  "cache": {
+    "afterCold": {
+      "entries": 24,
+      "previewEntries": 0,
+      "hits": 0,
+      "misses": 24,
+      "hashedFiles": 48,
+      "hashedBytes": 11059200
+    },
+    "afterWarm": {
+      "entries": 24,
+      "previewEntries": 0,
+      "hits": 480,
+      "misses": 24,
+      "hashedFiles": 48,
+      "hashedBytes": 11059200
+    },
+    "afterHot": {
+      "entries": 24,
+      "previewEntries": 0,
+      "hits": 1592,
+      "misses": 88,
+      "hashedFiles": 176,
+      "hashedBytes": 40550400
+    },
+    "warmDelta": {
+      "hits": 480,
+      "misses": 0,
+      "hashedFiles": 0,
+      "hashedBytes": 0
+    },
+    "hotDelta": {
+      "hits": 1112,
+      "misses": 64,
+      "hashedFiles": 128,
+      "hashedBytes": 29491200
+    }
+  }
+}

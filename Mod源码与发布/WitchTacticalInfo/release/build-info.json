@@ -1,0 +1,15 @@
+{
+  "name": "WitchTacticalInfo",
+  "version": "0.1.0",
+  "fingerprint": "f8b2c5a04842dfa3",
+  "bundle": "release/WitchTacticalInfo/script.js",
+  "bytes": 32800,
+  "sha256": "595f053e6427f8b44981646a801694ec8e675daf0c54281453e1f82575423745",
+  "modules": [
+    "Rules",
+    "Art",
+    "Style",
+    "Guide",
+    "Main"
+  ]
+}

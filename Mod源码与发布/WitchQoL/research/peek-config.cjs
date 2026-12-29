@@ -1,0 +1,1 @@
+const fs=require('fs'); for(const p of process.argv.slice(2)){const b=fs.readFileSync(p); const s=b.toString('utf8'); console.log(p,b.length,JSON.stringify(s.slice(0,160))); for(const term of ['z1','"key"','password','config']){let i=s.indexOf(term);console.log(' ',term,i,i>=0?JSON.stringify(s.slice(Math.max(0,i-50),i+160)):'');}}

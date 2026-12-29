@@ -1,0 +1,40 @@
+[9148:7628:1227/142117.379:VERBOSE1:webrtc_event_log_manager.cc(96)] WebRTC remote-bound event logging enabled.
+[9148:7628:1227/142117.389:VERBOSE1:pref_proxy_config_tracker_impl.cc(186)] 0000012FA7606D10: set chrome proxy config service to 0000012FA3D1F910
+[9148:7860:1227/142117.424:ERROR:google_update_settings.cc(251)] Failed opening key Software\nwjs to set usagestats; result: 5
+[9148:7628:1227/142117.428:VERBOSE1:install_util.cc(218)] No existing Chrome install found.
+[9148:7628:1227/142117.443:WARNING:account_consistency_mode_manager.cc(64)] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
+[9148:7628:1227/142117.444:VERBOSE1:account_consistency_mode_manager.cc(212)] Desktop Identity Consistency disabled as sign-in to Chromeis not allowed
+[9148:7628:1227/142117.447:VERBOSE1:account_consistency_mode_manager.cc(141)] Dice migration completed.
+[9148:7628:1227/142117.452:VERBOSE1:account_consistency_mode_manager.cc(212)] Desktop Identity Consistency disabled as sign-in to Chromeis not allowed
+[9148:7628:1227/142117.457:VERBOSE1:mutable_profile_oauth2_token_service_delegate.cc(253)] MutablePO2TS::MutablePO2TS
+[9148:7628:1227/142117.459:VERBOSE1:account_consistency_mode_manager.cc(212)] Desktop Identity Consistency disabled as sign-in to Chromeis not allowed
+[9148:7628:1227/142117.459:VERBOSE1:gaia_auth_util.cc(46)] Canonicalized @gmail.com to @gmail.com
+[9148:7628:1227/142117.459:VERBOSE1:gaia_auth_util.cc(46)] Canonicalized @gmail.com to @gmail.com
+[9148:7628:1227/142117.460:VERBOSE1:bluetooth_low_energy_event_router.cc(245)] Initializing BluetoothLowEnergyEventRouter.
+[9148:7628:1227/142117.466:VERBOSE1:device_event_log_impl.cc(216)] [14:21:17.467] Bluetooth: EVENT: bluetooth_api.cc:74 BluetoothAPI: 0000012FA7AC0A90
+[9148:16652:1227/142117.467:VERBOSE1:token_service_table.cc(153)] Loaded tokens: result = 3 ; number of tokens loaded = 0
+[9148:7628:1227/142117.470:VERBOSE1:pref_proxy_config_tracker_impl.cc(186)] 0000012FA7C8B990: set chrome proxy config service to 0000012FA7C5F6C0
+[9148:7628:1227/142117.476:VERBOSE1:gaia_auth_util.cc(46)] Canonicalized @gmail.com to @gmail.com
+[9148:7628:1227/142117.476:VERBOSE1:gaia_auth_util.cc(46)] Canonicalized @gmail.com to @gmail.com
+[9148:7628:1227/142117.477:VERBOSE1:account_consistency_mode_manager.cc(212)] Desktop Identity Consistency disabled as sign-in to Chromeis not allowed
+[9148:7628:1227/142117.477:VERBOSE1:account_reconcilor.cc(225)] AccountReconcilor::AccountReconcilor
+[9148:7628:1227/142117.477:VERBOSE1:account_reconcilor.cc(249)] AccountReconcilor::Initialize
+[9148:7628:1227/142117.477:VERBOSE1:account_consistency_mode_manager.cc(212)] Desktop Identity Consistency disabled as sign-in to Chromeis not allowed
+[9148:7628:1227/142117.483:VERBOSE1:extension_service.cc(1436)] AddComponentExtension CryptoTokenExtension
+[9148:7628:1227/142117.484:VERBOSE1:extension_service.cc(1436)] AddComponentExtension Chromium PDF Viewer
+[9148:7628:1227/142117.487:VERBOSE1:profile_manager.cc(1970)] ForceSigninCheck: 0, 0, 1
+[9148:7628:1227/142117.522:VERBOSE1:mutable_profile_oauth2_token_service_delegate.cc(447)] MutablePO2TS::OnWebDataServiceRequestDone. Result type: 6
+[9148:7628:1227/142117.523:VERBOSE1:mutable_profile_oauth2_token_service_delegate.cc(507)] MutablePO2TS::LoadAllCredentialsIntoMemory; 0 Credential(s).
+[9148:7628:1227/142117.579:VERBOSE1:gaia_cookie_manager_service.cc(1016)] GaiaCookieManagerService::ListAccounts
+[9148:7628:1227/142120.511:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.512] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_8087&pid_0032#5&31e0fe2b&0&14#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=32903 "", product=50 "", serial="", driver="BTHUSB", guid=34308d19-30c1-4a80-aae5-823d3ae0c4d1
+[9148:7628:1227/142120.514:ERROR:device_event_log_impl.cc(214)] [14:21:20.514] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9148:7628:1227/142120.515:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.515] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_048d&pid_ce00#5&31e0fe2b&0&6#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=1165 "", product=52736 "", serial="", driver="usbccgp", guid=e4f04e5b-82e4-479d-b727-a3cb7d0cf704
+[9148:7628:1227/142120.516:ERROR:device_event_log_impl.cc(214)] [14:21:20.516] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9148:7628:1227/142120.517:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.517] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_367b&pid_1919#5&31e0fe2b&0&4#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=13947 "USB Receiver", product=6425 "", serial="", driver="HidUsb", guid=cfae6b95-59b7-4b69-baa4-1e357fb1dc9b
+[9148:7628:1227/142120.517:ERROR:device_event_log_impl.cc(214)] [14:21:20.517] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9148:7628:1227/142120.518:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.518] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_04f2&pid_b642#5&31e0fe2b&0&13#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=1266 "", product=46658 "", serial="", driver="usbccgp", guid=6926f56f-e212-445b-ae51-de7eb6725080
+[9148:7628:1227/142120.518:ERROR:device_event_log_impl.cc(214)] [14:21:20.518] USB: usb_device_handle_win.cc:1058 Failed to read descriptor from node connection: 连到系统上的设备没有发挥作用。 (0x1F)
+[9148:7628:1227/142120.518:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.518] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_0bda&pid_0129#20100201396000000#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=3034 "", product=297 "", serial="20100201396000000", driver="RTSUER", guid=260133c0-9648-4f7d-9d12-32e65816e768
+[9148:7628:1227/142120.520:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.520] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_24ae&pid_7204#20210726905926#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=9390 "Generic", product=29188 "Rapoo VE3", serial="20210726905926", driver="usbccgp", guid=8b12dd2d-b2db-4470-a4cc-295604ca2688
+[9148:7628:1227/142120.522:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.522] USB: USER: usb_service_win.cc:717 USB device added: path=\\?\usb#vid_2a7a&pid_9005#5&31e0fe2b&0&12#{a5dcbf10-6530-11d2-901f-00c04fb951ed} vendor=10874 "", product=36869 "CASUE USB KB", serial="", driver="usbccgp", guid=72dc1870-0a7d-4c75-b0cf-a2f41dca2071
+[9148:7628:1227/142120.576:VERBOSE1:device_event_log_impl.cc(216)] [14:21:20.546] FIDO: DEBUG: webauthn_api.cc:93 webauthn.dll version 2

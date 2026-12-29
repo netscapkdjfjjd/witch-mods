@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WitchReadability auto error isolation</title></head><body><pre id="log">RUNNING</pre>
+<script>
+window.__errors = [];
+window.onerror = function (m) { window.__errors.push(String(m)); return false; };
+Object.defineProperty(window, 'WitchReadabilityConfig', { get: function () { throw new Error('boot fixture denied'); } });
+</script>
+<script src="../src/witch-readability.js"></script>
+<script>
+(function () {
+  var results = [], failed = 0;
+  function ok(name, cond, detail) { results.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' :: ' + String(detail || ''))); if (!cond) failed++; }
+  var mod = window.WitchReadability;
+  ok('config error does not throw to the page', window.__errors.length === 0, window.__errors.join(';'));
+  ok('instance is not installed after a boot error', !mod.isInstalled());
+  ok('no layer host was inserted', document.querySelectorAll('#witch-readability-layer').length === 0);
+  ok('startup error is recorded', String(mod.getDiagnostics().startupError).indexOf('boot fixture denied') >= 0, mod.getDiagnostics().startupError);
+  var log = results.join('\n') + '\nRESULT ' + (results.length - failed) + '/' + results.length + (failed ? ' FAILED' : ' OK');
+  document.getElementById('log').textContent = log;
+  document.title = failed ? 'FAIL' : 'PASS';
+}());
+</script>
+</body></html>

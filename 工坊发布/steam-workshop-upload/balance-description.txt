@@ -1,0 +1,55 @@
+[h1]WitchBalance — 魔女黏糊笔记 · 战斗平衡补丁[/h1]
+[b]v0.3.2：护甲 ×1.6、永久控制封顶 2 回合、中毒封顶；闪避牌不再加点、闪避守护默认关闭；集群（每层 = 一次满血复活）新增每场战斗总获得上限：生命上限高于 10 的怪最多获得 5 层，10 及以下最多 3 层。[/b]
+
+WitchBalance 是适用于《魔女黏糊笔记》1.14 的数据驱动战斗平衡 Mod，通过运行时调整卡牌预设、状态时长、命中与状态施加钩子，把过强的闪避 / 永久控制与偏弱的护甲拉回更可玩的区间。不改存档内容、不改随机数、不增加新卡；支持配置开关与数值微调。
+
+[h2]v0.3.2 新增：集群每场战斗总获得上限[/h2]
+[list]
+[*]集群（状态 27）每层 = 生命归零时回满生命并失去一层，即一次复活。现在每个怪每场战斗通过 addStatus(27) 实际获得的集群总层数封顶，达到上限后无法再获得集群。
+[*]默认按生命上限分档：MaxHP > 10 的怪每场最多获得 5 层；MaxHP ≤ 10 的怪每场最多获得 3 层。同时在身上最多 2 层（clusterMaxStacks）继续生效。烧烤清除集群不算获得、不退还额度。
+[*]可配置（config.json → status.clusterTotalGainCap）：enabled；mode 'hp'（按血量分档）或 'fixed'（所有怪统一 fixedGains，默认 4 层）；hpThreshold 默认 10；highHpGains 默认 5；lowHpGains 默认 3。计数器见 info().counters.clusterGainsBlocked。
+[/list]
+
+[h2]v0.3.1 调整：降低骰运波动[/h2]
+[list]
+[*][b]闪避牌 +2 已回滚[/b]：v0.3.0 曾给 26 张闪避牌点数 +2；本作闪避是「点数小者成功」，加点等于缩小成功区间、更吃骰运。v0.3.1 默认不再修改闪避牌（pointPenalty: 0）。
+[*][b]闪避守护改为默认关闭（可选）[/b]：保留为手动功能（dodgeGuard.enabled: false）。开启后我方闪避成功时，本回合敌方施加的负面状态全部拒绝；它把整回合负面状态押在一次骰点比较上，会明显放大运气权重，仅在想要这种体验时手动开启。
+[/list]
+
+[h2]当前默认生效的改动[/h2]
+[list]
+[*][b]纯护甲牌 ×1.6[/b]：14 张纯护甲牌（纸箱守护 / 被子守护 / 水气球变大魔法 / 大锅守护 / 认知互换 / 法力亲和 / 自我安慰 / 石壁 / 煤精灵 / 蛛网陷阱 / 圆盾 / 闭棺 / 感官屏蔽 / 沉睡）护甲倍率改为 ×1.6；混合护甲牌 7 张跳过。敌方护甲牌同样生效。
+[*][b]永久控制改为 2 回合[/b]：永久束缚转为普通束缚 2 回合；被吞食 / 混乱之眼 / 视觉夺取 同为 2 回合。
+[*][b]中毒封顶[/b]：层数上限 8/8；中毒量上限 = 生命上限 50%。保留「中毒量 ≥ 生命值即清空并造成等量真实伤害」的延迟处决，但处决线压到半血以下。
+[*][b]命中更稳定[/b]：DOD 只按 50% 计入命中；最低命中率 35%。
+[*][b]集群[/b]：同时在身上最多 2 层；每场战斗最多获得 5 层（生命上限 ≤10 的怪 3 层，可配置）。
+[*][b]宝箱怪[/b]：奖励 30 金 / 15 经验；第 1 回合拦截其施加的 25 / 32 / 44 控制状态。
+[/list]
+
+[h2]安装[/h2]
+[list]
+[*]在创意工坊点击「订阅」。启动器通常自动把 WitchBalance:on 加入 mod.txt；若没有，请手动在 mod.txt 加一行（不要留空行）。
+[*]重启游戏，标题栏出现「mod版本」即已启用。
+[*]首次启动会读取游戏目录 mod/WitchBalance/config.json（不存在时写入默认值）；工坊包内 config.json 仅作默认值参考。如本地已有旧版 config.json（pointPenalty: 2 或 dodgeGuard.enabled: true），v0.3.1 脚本会按旧配置执行——请用新版 config.json 覆盖。
+[/list]
+
+[h2]配置 / 诊断[/h2]
+[code]
+window.WitchBalance.info();          // 版本 / 钩子 / 调整卡牌数 / 计数器 / 生效配置
+window.WitchBalance.reloadConfig();  // 重读数值配置（已改过的卡牌需重启才会重新计算）
+window.WitchBalance._internal.dodgeState; // 当前回合闪避守护状态（守护关闭时无意义）
+[/code]
+可改项：dodgeCards.pointPenalty（默认 0；设 2 可恢复 v0.3.0 的闪避 +2）、dodgeGuard.enabled（默认 false；设 true 开启可选守护）、armorCards.bonusMultiplier（1.6）、status 各项时长/层数、status.clusterTotalGainCap（集群每场总获得上限）、hit、mimic 奖励。改完重启游戏。
+
+[h2]已知边界[/h2]
+[list]
+[*]闪避守护为可选且默认关闭；开启后只保护本回合、只拦状态类负面，不拦直接扣血；隐藏手牌（千目 / 视觉夺取遮罩）可能无法识别牌型。
+[*]只改已经验证可数据驱动生效的卡牌与状态；依赖事件脚本硬编码的数值可能不生效。
+[*]宝箱怪首回合拦截通过受控钩子验证，尚未逐场景实战复验。
+[*]炼金卡出现率、战利品权重、第四章 20 回合限制未包含。
+[*]非官方 Mod，与游戏作者无关；不包含游戏本体、存档或其他 Mod。
+[/list]
+
+[h2]English[/h2]
+[b]WitchBalance v0.3.1 — combat rebalance patch for 魔女黏糊笔记 v1.14 (less dice luck, more choice)[/b]
+v0.3.1 rolls back the two v0.3.0 changes that amplified luck: dodge-card points are no longer increased (pointPenalty 0) and the optional Dodge Guard is OFF by default (dodgeGuard.enabled false; opt-in via mod/WitchBalance/config.json). Retained deterministic changes: pure armor cards get ×1.6 armor (14 cards), hard control durations are capped at 2 turns, poison is capped at 8 layers and 50% max HP poison amount, cluster max 2 stacks (plus v0.3.2 per-battle total cluster gain cap: at most 5 layers for MaxHP > 10, 3 for MaxHP <= 10; configurable fixed cap), DOD contributes only 50% and minimum hit chance is 35%, mimic rewards are 30 gold / 15 exp with first-turn disable blocked. No save edits, no network. Unofficial mod, not affiliated with the game author.

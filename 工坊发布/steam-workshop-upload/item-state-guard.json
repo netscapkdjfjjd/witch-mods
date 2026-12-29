@@ -1,0 +1,14 @@
+{
+  "publishedFileId": 3864863753,
+  "createdAt": "2026-12-28T11:21:17+0800",
+  "title": "WitchLoaderGuard v3.1 — 通用 Mod 加载修复补丁（跨平台安装器 + 离线补丁器）",
+  "visibility": "public",
+  "contentDir": "D:\\360\\steam-workshop-upload\\loader-guard-v31-content\\",
+  "preview": "D:\\360\\steam-workshop-upload\\previews_loader\\01_loader_hero.jpg",
+  "extraPreviews": [
+    "D:\\360\\steam-workshop-upload\\previews_loader\\02_loader_before_after.jpg",
+    "D:\\360\\steam-workshop-upload\\previews_loader\\03_loader_install.jpg"
+  ],
+  "lastUploadAt": "2026-12-28T19:00:24+0800",
+  "changeNote": "v3.1：loader 私有化 + mod.txt 解析/自动追加修复；跨平台 Node 安装器 install.cjs；新增离线网页补丁器 patcher.html（无 Node / 安卓可用）"
+}
